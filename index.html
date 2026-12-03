@@ -15,6 +15,7 @@
 <link rel="canonical" href="https://mrap0812.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23050402'/%3E%3Cpath d='M2 3h3v1h1v1h1V4h1V3h3v10H9V7H8v1H7v1H6V8H5V7H4v6H2z' fill='%23F5A623'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* LEGACY TOKEN ALIASES (cv2 merge used these without defining them) */
@@ -80,7 +81,7 @@ button { background:none;border:none;font-family:inherit;cursor:none;color:inher
 #atmScan {
   position:fixed;inset:0;pointer-events:none;z-index:8000;
   background:repeating-linear-gradient(0deg,transparent,transparent 3px,var(--SCAN) 3px,var(--SCAN) 4px);
-  animation:scanmv 14s linear infinite;
+  /* static CRT scanlines: animating background-position repainted the whole screen every frame */
 }
 @keyframes scanmv { to { background-position-y:80px } }
 #atm-vign {
@@ -95,8 +96,9 @@ button { background:none;border:none;font-family:inherit;cursor:none;color:inher
 }
 #atm-blobs { position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden }
 .blob {
-  position:absolute;border-radius:50%;filter:blur(120px);
-  animation:blobdrift 24s ease-in-out infinite alternate;
+  position:absolute;border-radius:50%;
+  -webkit-mask:radial-gradient(closest-side,#000 0%,rgba(0,0,0,.35) 55%,transparent 100%);
+          mask:radial-gradient(closest-side,#000 0%,rgba(0,0,0,.35) 55%,transparent 100%);
 }
 .blob:nth-child(1){width:600px;height:600px;background:var(--A);top:-200px;left:-180px;animation-duration:28s}
 .blob:nth-child(2){width:420px;height:420px;background:var(--AH);bottom:-100px;right:-100px;animation-duration:20s;animation-delay:-8s}
@@ -753,8 +755,8 @@ footer {
   opacity:.35;
 }
 @keyframes scan-sweep {
-  0%   { top:-4px }
-  100% { top:100vh }
+  0%   { transform:translateY(-4px) }
+  100% { transform:translateY(100vh) }
 }
 
 /* Tilt card effect — applied to .htm and .av-img on mouse hover */
@@ -879,6 +881,7 @@ section { transition:background .4s ease }
   animation-delay:var(--dl,0s);
 }
 @keyframes twinkle{50%{opacity:.15;transform:scale(.5)}}
+@keyframes twk{0%,100%{opacity:.9}50%{opacity:.2}}
 
 /* ══════════════════════════════════════
    NAVBAR
@@ -1393,6 +1396,72 @@ html,body{overflow-x:clip;max-width:100%}
 .sh-n{color:var(--A)!important;opacity:.7!important}
 .gm-empty{color:var(--PD)!important;opacity:1!important}
 .prl{display:flex;flex-wrap:wrap;gap:8px}
+/* ═══ TYPE SYSTEM ═══════════════════════════════════════════
+   Display · Press Start 2P — headings, numbers, logo   (≥10px)
+   Label   · VT323          — labels ≥16px, controls ≥18px
+   Reading · Courier Prime  — 15–16px, line-height 1.7+
+   ═══════════════════════════════════════════════════════════ */
+body{font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.h-bio{font-size:16px!important;line-height:1.8;max-width:58ch;color:var(--PM)}
+.h-role{font-size:21px!important;letter-spacing:2px}
+.h-eye,.sh-e,.tl-head,.skt,.ilbl,.cis,.cp-lbl,.toast-h,.nav-avail,.fsub,.vis-wrap{font-size:16px!important;letter-spacing:2px}
+.sl,.tlp,.prtl,.fl,.cyr,.skn,.skp,.edd,.mc,.gm-scores-hdr,.gm-empty,.bpc-date,.prgh{font-size:16px!important}
+.tag{font-size:15px!important;letter-spacing:1px}
+.btn,.cfb,.mode-btn{font-size:18px}
+.ival,.eds,.tlo,.cnm,.prd,.tld,.rpd,.bpc-exc{font-size:15px!important;line-height:1.7}
+.tld,.prd,.bpc-exc,.rpd{color:var(--PM);max-width:70ch}
+.edm,.fh{font-size:14px!important}
+.htm-body{font-size:14px}
+.tlr{font-size:11px!important;line-height:1.8}
+.sh-n,.nav-logo{font-size:10px!important}
+.cnm,.eds,.tlo{font-weight:700;color:var(--P)}
+.bpc-title,.rpn{font-family:'Courier Prime',monospace!important;font-weight:700;font-size:16px!important;line-height:1.45;letter-spacing:.2px;color:var(--P)}
+.rpn{color:var(--A)}
+.bpc-cat{font-family:'VT323',monospace!important;font-size:15px!important;letter-spacing:1.5px;padding:0 7px!important}
+.prn{font-size:17px!important}
+.sh-t{line-height:1.35}
+@media(max-width:600px){
+  body{font-size:15px}
+  .sh-t{font-size:18px!important}
+  .h-role{font-size:19px!important}
+  .px-debris{display:none}
+}
+/* ═══ CALMER MOTION (chill, not jittery) ═══ */
+.glitch::before,.glitch::after{animation-play-state:paused}
+.glitch:hover::before,.glitch:hover::after{animation-play-state:running}
+.hero-off .city-a,.hero-off .city-b,.hero-off .city-cloud,.hero-off .win-g,.hero-off .depth-ring,.hero-off .av-ring,.hero-off .av-ring2,.hero-off .px-debris,.hero-off .blob,.hero-off .tcur{animation-play-state:paused!important}
+.tab-hidden *,.tab-hidden *::before,.tab-hidden *::after{animation-play-state:paused!important}
+.city-a,.city-b{will-change:transform}
+/* remaining small labels (HUD, terminal bar, games) */
+.htm-bar span,.air,.av-info .air span,.ival span{font-size:15px!important}
+.hud-top span,.hud-st span{font-size:13px!important;letter-spacing:1px!important}
+.av-hud{padding:22% 14% 14%!important}
+.hud-top{justify-content:center!important;gap:14px}
+.hud-st{flex-wrap:wrap;justify-content:center;text-align:center;line-height:1.15;max-width:100%}
+.ip-hdr span,.mht{font-size:16px!important}
+.lang-btn{font-size:12px!important}
+.gm-tab span,.gm-bar-l span{font-size:10px!important;line-height:1.6}
+.gm-stat s,.tys-l,#em-tag,#ci-kb-hint,.gm-scores div,.gm-scores span{font-size:15px!important}
+.smt,#ci-hint{font-size:16px!important}
+#ci-sub{font-size:17px!important}
+.sd,.st-controls .btn{font-size:16px!important}
+#st-turn{font-size:10px!important}
+.st-record,.st-record span{font-size:14px!important}
+.px-debris{opacity:.6}
+/* nav active: subtle tint + underline instead of a solid block */
+.nav-links a.active,.nav-links a:hover{background:var(--AG)!important;color:var(--A)!important;border-color:var(--BDR)!important;box-shadow:none!important}
+/* light theme: darker accent per palette so accent-coloured text stays readable on cream (WCAG AA) */
+[data-theme="light"][data-accent="amber"]{--A:#8A4508;--AH:#6B3506;--AL:#8F5E14}
+[data-theme="light"][data-accent="cyan"]{--A:#0B5F75;--AH:#084A5C;--AL:#0E7490}
+[data-theme="light"][data-accent="green"]{--A:#116432;--AH:#0C4D26;--AL:#15803D}
+[data-theme="light"][data-accent="rose"]{--A:#A30F33;--AH:#800B28;--AL:#BE123C}
+[data-theme="light"][data-accent="violet"]{--A:#5B21B6;--AH:#481A90;--AL:#6D28D9}
+[data-theme="light"][data-accent="teal"]{--A:#0B5F58;--AH:#084A44;--AL:#0F766E}
+[data-theme="light"][data-accent="gold"]{--A:#7A5008;--AH:#5E3D06;--AL:#8F5E14}
+[data-theme="light"]{--OK:#11632F}
+[data-theme="light"] .lang-btn.active{color:#FBF8F1!important}
+[data-theme="light"] .sh-n{opacity:1!important}
+[data-theme="light"] .cp-lbl,[data-theme="light"] .sh-e,[data-theme="light"] .ilbl,[data-theme="light"] .prtl,[data-theme="light"] .skt,[data-theme="light"] .tlp{color:var(--A)!important}
 </style>
 </head>
 <body>
@@ -1990,6 +2059,15 @@ html,body{overflow-x:clip;max-width:100%}
   <div class="vis-wrap">KUNJUNGANMU: <span class="vis-num" id="visNum">000001</span></div>
   <div aria-hidden="true" style="font-family:'Press Start 2P',monospace;font-size:8px;color:rgba(255,255,255,.1);letter-spacing:2px;margin-top:12px">↑↑↓↓←→←→BA</div>
 </footer>
+<script>
+(function () {
+  const h = document.documentElement;
+  const hero = document.getElementById('hero');
+  window.__heroOn = true;
+  if (hero && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => { window.__heroOn = e.isIntersecting; h.classList.toggle('hero-off', !e.isIntersecting); }).observe(hero);
+  document.addEventListener('visibilitychange', () => h.classList.toggle('tab-hidden', document.hidden));
+})();
+</script>
 <script type="application/json" id="seedData">{"version":1,"available":true,"hero":{"name":"M. RAMADHAN ADI PUTRA","eyebrow":"PENGGEMAR IT & PENGEMBANG WEB","eyebrow_en":"IT ENTHUSIAST & WEB DEVELOPER","role":"// IT SUPPORT","role_en":"","bio":"Lulusan D3 Teknik Informatika Politeknik Negeri Banjarmasin. Berpengalaman dalam mengelola IT infrastructure, web development, cloud migration, dan digital marketing. Aktif di BPRS Barkah Gemadana.","bio_en":"D3 Information Technology, Politeknik Negeri Banjarmasin. Experienced in IT infrastructure, web development, cloud migration, and digital marketing. Currently working at BPRS Barkah Gemadana.","status":"TERBUKA UNTUK BEKERJA","status_en":"AVAILABLE FOR HIRE","status_off":"SEDANG TIDAK MENERIMA TAWARAN","status_off_en":"NOT AVAILABLE RIGHT NOW","stats":[{"v":"7+","l":"THN PENGALAMAN","l_en":"YRS EXP"},{"v":"3.63","l":"GPA","l_en":""},{"v":"870","l":"TOEIC","l_en":""},{"v":"C2","l":"INGGRIS","l_en":"ENGLISH"}]},"about":{"updated":"TERAKHIR DIPERBARUI 2025","updated_en":"LAST UPDATED 2025","phone":"+62 856 5422 0922","email":"aexpedition@gmail.com","github":"https://github.com/mrap0812","linkedin":"https://linkedin.com/in/mrap0812","location":"Banjarmasin, Kalimantan Selatan","location_en":"Banjarmasin, South Kalimantan","mbti":"ISTJ-T","mbti_title":"The Logistician","mbti_desc":"Logis · Teliti","mbti_desc_en":"Logical · Thorough"},"skills":[{"name":"IT Support","val":90,"label":"90%"},{"name":"Web Dev","val":80,"label":"80%"},{"name":"Database","val":75,"label":"75%"},{"name":"Network","val":70,"label":"70%"},{"name":"Cloud","val":65,"label":"65%"},{"name":"Dig.Mktg","val":72,"label":"72%"}],"langs":[{"name":"Indonesia","val":100,"label":"100%"},{"name":"English C2","val":85,"label":"C2"},{"name":"Mengetik","name_en":"Typing","val":74,"label":"74wpm"}],"work":[{"period":"MAR 2025 — SEKARANG","period_en":"MAR 2025 — PRESENT","role":"IT SUPPORT","org":"BPRS Barkah Gemadana","desc":"Troubleshooting, maintenance, instalasi & pengelolaan infrastruktur IT, server, virtual account, dan software/hardware kantor. Membantu administrasi, perpajakan, serta penyusunan laporan periodik.","desc_en":"Troubleshooting, maintenance, installation & management of IT infrastructure, servers, virtual accounts, and office hardware/software. Assisting with administration, taxation, and periodic reports.","tags":"IT Support, Server, Infrastructure","active":true},{"period":"MEI – AGU 2024","period_en":"MAY – AUG 2024","role":"CLOUD SUPPORT","org":"PT. Helios Informatika Nusantara","desc":"Upgrade aplikasi kantoran pada device karyawan perusahaan klien. Migrasi e-mail dan IT support. Anggota CTI Group.","desc_en":"Upgraded office applications on client employee devices. Email migration and IT support. Member of CTI Group.","tags":"Cloud, M365, Migration","active":false},{"period":"OKT 2022 – OKT 2023","period_en":"OCT 2022 – OCT 2023","role":"ICT STAFF","org":"Masjid Imam Syafi'i Banjarmasin","desc":"Merancang, membangun, mengelola & mengembangkan website dan media sosial masjid. Dokumentasi kegiatan (cetak, artikel, video). Membantu administrasi.","desc_en":"Designed, built, managed & developed mosque website and social media. Activity documentation (print, articles, video). Assisted with administration.","tags":"Web Dev, CMS, Social Media","active":false},{"period":"SEP 2018 – FEB 2019","role":"DIGITAL MARKETER","org":"PT. IndiHome (Telkom)","desc":"Riset perilaku media sosial dari audiens target. Mendesain poster dan memasarkan produk Indihome secara hybrid (online & offline).","desc_en":"Researched social media behavior of target audiences. Designed posters and marketed Indihome products through hybrid channels.","tags":"Marketing, Design, Research","active":false}],"org":[{"period":"2017 - 2022","role":"SEKRETARIS","role_en":"SECRETARY","org":"Remaja Masjid Imam Syafi'i Banjarmasin","desc":"Perencanaan kegiatan, pembuatan proposal, memandu rapat. Pelaporan keuangan & output kegiatan pasca-acara, pengarsipan berkas penting.","desc_en":"Event planning, proposal writing, leading meetings. Financial reporting & post-event output, filing important documents.","tags":"Secretariat, Admin, Finance","active":false}],"edu":[{"inst":"Politeknik Negeri Banjarmasin","deg":"D3 Teknik Informatika · 2019–2022","deg_en":"D3 Information Technology · 2019–2022","meta":"IPK 3.63/4.00 - Predikat Dengan Pujian","meta_en":"GPA 3.63/4.00 - Graduated with Distinction"},{"inst":"SMKN 4 Banjarmasin","deg":"Rekayasa Perangkat Lunak · 2016–2018","deg_en":"Software Engineering · 2016–2018","meta":"Nilai rata-rata: 83/100","meta_en":"Average score: 83/100"}],"certs":[{"name":"Ijazah D3 Teknik Informatika","title":"Ijazah D3 Teknik Informatika","issuer":"Politeknik Negeri Banjarmasin","issuer_short":"POLITEKNIK NEGERI BJM","cat":"akademik","year":"2022","date":"2022","emoji":"🎓","desc":"Ijazah Diploma III. IPK 3.63/4.00. Predikat: Dengan Pujian (Cum Laude). Gelar: A.Md.Kom.","desc_en":""},{"name":"Kompetensi Junior Programming","title":"Sertifikat Kompetensi — Junior Programming","issuer":"BNSP via LSP TIK Indonesia","issuer_short":"BNSP — LSP TIK INDONESIA","cat":"profesi","year":"2019","date":"2019","emoji":"🏅","desc":"Sertifikat Kompetensi BNSP. Bidang: Software Development. Kualifikasi: Junior Programming. No: 72300 4112 0036303 2019.","desc_en":""},{"name":"Pelatihan Dasar Perbankan Syariah","title":"Pelatihan Dasar Perbankan Syariah","issuer":"PT. BPRS Barkah Gemadana","issuer_short":"BPRS BARKAH GEMADANA","cat":"perbankan","year":"2025","date":"Juni 2025","emoji":"🏦","desc":"Pelatihan internal. 14–15 Juni 2025, Kertak Hanyar. No: 222.13/BPRS-BGD/6/2025.","desc_en":""},{"name":"AI for Bankers Workshop","title":"AI for Bankers","issuer":"Himbarsi DPW Jawa Barat","issuer_short":"HIMBARSI DPW JABAR","cat":"perbankan","year":"2025","date":"22 Juli 2025","emoji":"🤖","desc":"Workshop Perbankan: AI for Bankers. Bandung, 22 Juli 2025. No: B-180/Bid-PSDI/himbarsi-JB/VII/2025.","desc_en":""},{"name":"Penyelenggaraan TI BPR/BPRS","title":"Penyelenggaraan TI BPR/BPRS","issuer":"CV Meta Dinamika","issuer_short":"CV META DINAMIKA","cat":"perbankan","year":"2026","date":"8 Jan 2026","emoji":"💻","desc":"Training PTI BPR & BPRS sesuai POJK 34/2025 & PADK 43/2025. Bandung, 8 Januari 2026.","desc_en":""},{"name":"TOEIC Score 870 / 990","title":"TOEIC Score 870","issuer":"ETS — Politeknik Negeri Banjarmasin","issuer_short":"ETS — POLNES BJM","cat":"bahasa","year":"2022","date":"Sep 2022","emoji":"🌐","desc":"TOEIC Listening & Reading. Total: 870/990. Listening: 480 | Reading: 390. Percentile L 91–95%.","desc_en":""},{"name":"EF SET — C2 Proficient (72/100)","title":"EF SET Certificate C2 Proficient","issuer":"EF Education First","issuer_short":"EF EDUCATION FIRST","cat":"bahasa","year":"2024","date":"Okt 2024","emoji":"📜","desc":"EF SET English Certificate. Score: 72/100 = C2 Proficient. Reading: C2 | Listening: C2. Valid hingga Okt 2027.","desc_en":""},{"name":"TOEFL Score 570","title":"TOEFL Score 570","issuer":"Brighten English Pare Kediri","issuer_short":"BRIGHTEN ENGLISH PARE","cat":"bahasa","year":"2023","date":"Agu 2023","emoji":"📝","desc":"TOEFL ITP. Total: 570/677. Listening: 60 | Structure: 57 | Reading: 54. Valid until Aug 2025.","desc_en":""},{"name":"Belajar Dasar Visualisasi Data","title":"Belajar Dasar Visualisasi Data","issuer":"Dicoding Indonesia","issuer_short":"DICODING INDONESIA","cat":"pelatihan","year":"2024","date":"Mar 2024","emoji":"📊","desc":"Sertifikat kelulusan kelas Belajar Dasar Visualisasi Data. Valid hingga 3 Maret 2027. Kode: N9ZOO1OQRZG5.","desc_en":""},{"name":"Pesantren Multimedia Ramadan","title":"Pesantren Multimedia Ramadan ke-5","issuer":"Rifqan TV","issuer_short":"RIFQAN TV","cat":"pelatihan","year":"2023","date":"Apr 2023","emoji":"🎥","desc":"Peserta Pesantren Multimedia Ramadan ke-5 1444H. 07–09 April 2023.","desc_en":""},{"name":"Kompetensi RPL — Nilai 82.58","title":"Sertifikat Kompetensi RPL","issuer":"Solusindo Teknotama — SMKN 4 Bjm","issuer_short":"SOLUSINDO TEKNOTAMA","cat":"profesi","year":"2018","date":"Mar 2018","emoji":"⚙️","desc":"Kompetensi Keahlian RPL. Nilai: 82.58. Kualifikasi: KOMPETEN. No: 422/164.a-SMKN.4/2018.","desc_en":""},{"name":"Perakitan Laptop Wearnes NE-1007","title":"Perakitan Laptop Wearnes NE-1007","issuer":"Wearnes Kalimantan","issuer_short":"WEARNES KALIMANTAN","cat":"pelatihan","year":"2015","date":"Nov 2015","emoji":"🔧","desc":"Pelatihan Perakitan Laptop Wearnes NE-1007. 28 November 2015 di SMKN 4 Banjarmasin.","desc_en":""}],"blog":[],"portfolio":[{"icon":"🏦","status":"live","title":"Website BPRS Barkah Gemadana","stack":"Laravel + Filament","desc":"Mengelola & mengupgrade website BPRS Barkah Gemadana. Sistem artikel, dokumentasi kegiatan, simulasi perhitungan deposito, layanan pengaduan, dll.","tags":"","url":"https://bprsbgd.com","title_en":"BPRS Barkah Gemadana's Website","repo":""},{"icon":"⚡","stack":"JAVASCRIPT · WEB","title":"Pantau PLN Banjarmasin","title_en":"Pantau PLN Banjarmasin","desc":"Situs warga untuk memantau jadwal pemadaman bergilir PLN di Banjarmasin (ULP Lambung Mangkurat & Ahmad Yani), lengkap dengan gim satir.","desc_en":"Community site tracking rolling power outages in Banjarmasin (PLN ULP Lambung Mangkurat & Ahmad Yani), with a satirical mini game.","tags":"JavaScript, Civic Tech, GitHub Pages","url":"https://mrap0812.github.io/pantau-pln-banjarmasin/","repo":"pantau-pln-banjarmasin","status":"live"},{"icon":"🗃","stack":"PHP · MYSQL · K-MEANS","title":"SPK Kelayakan Raskin","title_en":"SPK Raskin Eligibility","desc":"Sistem Pendukung Keputusan pengelompokan kelayakan penerima beras miskin dengan metode K-Means berbasis website. Tugas Akhir D3 Teknik Informatika.","desc_en":"Decision Support System for classifying raskin recipient eligibility using K-Means clustering. Final Project for D3 IT.","tags":"PHP, MySQL, K-Means, Bootstrap","url":"https://mrap0812.github.io/ta-poliban2022/","status":"live","repo":"ta-poliban2022"},{"icon":"🕌","stack":"PHP · CMS · WEB","title":"Website Masjid Imam Syafi'i","title_en":"Masjid Imam Syafi'i Website","desc":"Membangun & mengelola website dan media sosial Masjid Imam Syafi'i Banjarmasin. Sistem artikel, dokumentasi kegiatan, dan pengelolaan konten digital.","desc_en":"Built & managed the website and social media of Masjid Imam Syafi'i Banjarmasin.","tags":"WordPress, CMS, Social Media","url":"https://mrap0812.github.io/mis-demo/","status":"live","repo":"mis-demo"}],"contact":{"formspree":"https://formspree.io/f/mwkgwzkq","wa":"6285654220922","collab_card":true},"github":{"user":"mrap0812","show":true,"max":6,"forks":false,"hide":"","notes":[]}}</script>
 <script>
 /* ════════════════════════════════════════════
@@ -2121,7 +2199,7 @@ const CONTENT = (function () {
       </div>`).join('') : `<div style="font-family:'VT323',monospace;color:var(--PD);font-size:18px;letter-spacing:2px">${T2('BELUM ADA TULISAN', 'NO POSTS YET')}</div>`);
 
     /* PORTFOLIO */
-    const btn = 'font-size:14px;padding:5px 14px';
+    const btn = 'font-size:17px;padding:5px 14px';
     const projs = (D.portfolio || []).map((p, i) => {
       const u = safeUrl(p.url), rn = repoName(p.repo), ru = rn ? `https://github.com/${ghUser()}/${rn}` : '';
       const btns = [];
@@ -2583,6 +2661,10 @@ document.addEventListener('visibilitychange', () => {
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   let W, H, ps = [];
+  let PCOL = '#F5A623';
+  const readCol = () => { PCOL = getComputedStyle(document.documentElement).getPropertyValue('--A').trim() || '#F5A623'; };
+  readCol();
+  new MutationObserver(readCol).observe(document.documentElement, { attributes: true, attributeFilter: ['data-accent', 'data-theme'] });
 
   function resize() {
     W = canvas.width  = canvas.offsetWidth;
@@ -2612,17 +2694,21 @@ document.addEventListener('visibilitychange', () => {
       const t  = this.life / this.maxLife;
       const al = this.a * (t < .15 ? t / .15 : t > .8 ? (1 - t) / .2 : 1);
       ctx.globalAlpha = Math.max(0, al);
-      const accentColor = getComputedStyle(document.documentElement).getPropertyValue('--A').trim() || '#F5A623';
-      ctx.fillStyle = accentColor;
+      ctx.fillStyle = PCOL;
       ctx.fillRect(Math.round(this.x), Math.round(this.y), this.s, this.s);
     }
   }
-  for (let i = 0; i < 65; i++) ps.push(new P());
-  (function loop() {
+  const N = innerWidth < 768 ? 16 : 40, FRAME = innerWidth < 768 ? 50 : 33;
+  for (let i = 0; i < N; i++) ps.push(new P());
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let last = 0;
+  (function loop(t) {
+    requestAnimationFrame(loop);
+    if (window.__heroOn === false || document.hidden || !partOn || t - last < FRAME) return;
+    last = t;
     ctx.clearRect(0, 0, W, H);
     ps.forEach(p => { p.update(); p.draw(); });
-    requestAnimationFrame(loop);
-  })();
+  })(0);
 })();
 
 /* ============================================================
@@ -2693,16 +2779,15 @@ document.addEventListener('visibilitychange', () => {
   });
 
   /* ── Hero active check ── */
-  function isHeroVisible() {
-    if (!heroEl) return false;
-    const r = heroEl.getBoundingClientRect();
-    return r.bottom > 0 && r.top < window.innerHeight;
-  }
+  function isHeroVisible() { return window.__heroOn !== false; }
+  let plxRun = false;
+  const kick = () => { if (!plxRun) { plxRun = true; requestAnimationFrame(tick); } };
+  addEventListener('pointermove', kick, { passive: true });
+  addEventListener('deviceorientation', kick, { passive: true });
 
   /* ── Main RAF loop ── */
   function tick() {
-    requestAnimationFrame(tick);
-    if (!isHeroVisible()) return;
+    if (!isHeroVisible()) { plxRun = false; return; }
 
     /* Lerp: exponential smoothing toward target */
     ptr.x += (ptr.tx - ptr.x) * LERP;
@@ -2711,7 +2796,7 @@ document.addEventListener('visibilitychange', () => {
     /* Skip if barely moving (saves GPU compositing work) */
     const dx = Math.abs(ptr.tx - ptr.x);
     const dy = Math.abs(ptr.ty - ptr.y);
-    if (dx < 0.0005 && dy < 0.0005 && Math.abs(ptr.x) < 0.001 && Math.abs(ptr.y) < 0.001) return;
+    if (dx < 0.0005 && dy < 0.0005) { plxRun = false; return; }
 
     /* Parallax layers — write to CSS vars so tilt-card can combine transforms */
     plxEls.forEach(el => {
@@ -2728,8 +2813,9 @@ document.addEventListener('visibilitychange', () => {
       const ry = ( ptr.x * 2.5).toFixed(2);
       gridEl.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg)`;
     }
+    requestAnimationFrame(tick);
   }
-  requestAnimationFrame(tick);
+  kick();
 })();
 
 /* ============================================================
@@ -2738,6 +2824,7 @@ document.addEventListener('visibilitychange', () => {
 const typerEl = $id('typer');
 function type() {
   if (!typerEl) return;
+  if (window.__heroOn === false || document.hidden) { setTimeout(type, 600); return; }
   const p = typingPhrases[tpi];
   if (!tdel) {
     typerEl.textContent = p.slice(0, tci++);
@@ -2746,7 +2833,7 @@ function type() {
     typerEl.textContent = p.slice(0, tci--);
     if (tci < 0) { tdel = false; tpi = (tpi + 1) % typingPhrases.length; setTimeout(type, 400); return; }
   }
-  setTimeout(type, tdel ? 32 : 78);
+  setTimeout(type, tdel ? 40 : 95);
 }
 type();
 
@@ -2760,7 +2847,7 @@ function updateClock() {
   el.textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
 }
 updateClock();
-setInterval(updateClock, 1000);
+setInterval(updateClock, 15000);
 
 /* ============================================================
    SCROLL: progress bar + nav active + scroll-top + nav shadow
@@ -2967,12 +3054,14 @@ if (fyEl) fyEl.textContent = new Date().getFullYear();
 (function() {
   const S = document.getElementById('cv1-stars');
   if (!S) return;
-  for (let i = 0; i < 55; i++) {
-    const s = document.createElement('div');
-    s.className = 'cstar';
-    const sz = Math.random() < .3 ? 4 : 2;
-    s.style.cssText = `position:absolute;width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*65}%;background:var(--A);image-rendering:pixelated;animation:twinkle ${1.5+Math.random()*3.5}s steps(2) infinite;animation-delay:${Math.random()*4}s;pointer-events:none;`;
-    S.appendChild(s);
+  const vw = innerWidth, vh = innerHeight, n = vw < 768 ? 24 : 42;
+  for (let g = 0; g < 3; g++) {
+    const sh = [];
+    for (let i = g; i < n; i += 3) { const big = Math.random() < .3; sh.push(`${Math.round(Math.random() * vw)}px ${Math.round(Math.random() * vh * .65)}px 0 ${big ? 1 : 0}px var(--A)`); }
+    const L = document.createElement('div');
+    L.className = 'star-g';
+    L.style.cssText = `position:absolute;left:0;top:0;width:2px;height:2px;box-shadow:${sh.join(',')};animation:twk ${3 + g * 1.7}s ease-in-out ${-g * 1.3}s infinite;pointer-events:none`;
+    S.appendChild(L);
   }
   S.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:0;';
 })();
@@ -2981,11 +3070,14 @@ if (fyEl) fyEl.textContent = new Date().getFullYear();
 (function() {
   const WL = document.getElementById('winLights');
   if (!WL) return;
-  for (let i = 0; i < 48; i++) {
-    const w = document.createElement('div');
-    w.className = 'win';
-    w.style.cssText = `bottom:${15+Math.random()*110}px;left:${Math.random()*100}%;--d:${1.2+Math.random()*4}s;--dl:${Math.random()*5}s`;
-    WL.appendChild(w);
+  const ww = WL.offsetWidth || innerWidth, n = innerWidth < 768 ? 15 : 30;
+  for (let g = 0; g < 3; g++) {
+    const sh = [];
+    for (let i = g; i < n; i += 3) sh.push(`${Math.round(Math.random() * ww)}px ${-Math.round(15 + Math.random() * 110)}px 0 0 var(--AH)`);
+    const L = document.createElement('div');
+    L.className = 'win-g';
+    L.style.cssText = `position:absolute;left:0;bottom:0;width:3px;height:3px;box-shadow:${sh.join(',')};animation:winFlicker ${2.4 + g * 1.9}s steps(1) ${-g}s infinite;pointer-events:none`;
+    WL.appendChild(L);
   }
 })();
 
