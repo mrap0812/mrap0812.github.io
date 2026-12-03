@@ -1,0 +1,379 @@
+{
+ "version": 1,
+ "available": true,
+ "hero": {
+  "name": "M. RAMADHAN ADI PUTRA",
+  "eyebrow": "PENGGEMAR IT & PENGEMBANG WEB",
+  "eyebrow_en": "IT ENTHUSIAST & WEB DEVELOPER",
+  "role": "// IT SUPPORT · WEB DEV · DIGITAL MARKETER",
+  "role_en": "",
+  "bio": "D3 Teknik Informatika — Politeknik Negeri Banjarmasin. Berpengalaman lintas domain: IT infrastructure, web development, cloud migration, dan digital marketing. Aktif di BPRS Barkah Gemadana.",
+  "bio_en": "D3 Information Technology — Politeknik Negeri Banjarmasin. Experienced across domains: IT infrastructure, web development, cloud migration, and digital marketing. Currently at BPRS Barkah Gemadana.",
+  "status": "TERSEDIA UNTUK KERJA",
+  "status_en": "AVAILABLE FOR HIRE",
+  "status_off": "SEDANG TIDAK MENERIMA TAWARAN",
+  "status_off_en": "NOT AVAILABLE RIGHT NOW",
+  "stats": [
+   {
+    "v": "7+",
+    "l": "THN PENGALAMAN",
+    "l_en": "YRS EXP"
+   },
+   {
+    "v": "3.63",
+    "l": "GPA",
+    "l_en": ""
+   },
+   {
+    "v": "870",
+    "l": "TOEIC",
+    "l_en": ""
+   },
+   {
+    "v": "C2",
+    "l": "INGGRIS",
+    "l_en": "ENGLISH"
+   }
+  ]
+ },
+ "about": {
+  "updated": "TERAKHIR DIPERBARUI 2025",
+  "updated_en": "LAST UPDATED 2025",
+  "phone": "+62 856 5422 0922",
+  "email": "aexpedition@gmail.com",
+  "github": "https://github.com/mrap0812",
+  "linkedin": "https://linkedin.com/in/mrap0812",
+  "location": "Banjarmasin, Kalimantan Selatan",
+  "location_en": "Banjarmasin, South Kalimantan",
+  "mbti": "ISTJ-T",
+  "mbti_title": "The Logistician",
+  "mbti_desc": "Logis · Teliti · Bertanggung jawab",
+  "mbti_desc_en": "Logical · Thorough · Responsible"
+ },
+ "skills": [
+  {
+   "name": "IT Support",
+   "val": 90,
+   "label": "90%"
+  },
+  {
+   "name": "Web Dev",
+   "val": 80,
+   "label": "80%"
+  },
+  {
+   "name": "Database",
+   "val": 75,
+   "label": "75%"
+  },
+  {
+   "name": "Network",
+   "val": 70,
+   "label": "70%"
+  },
+  {
+   "name": "Cloud",
+   "val": 65,
+   "label": "65%"
+  },
+  {
+   "name": "Dig.Mktg",
+   "val": 72,
+   "label": "72%"
+  }
+ ],
+ "langs": [
+  {
+   "name": "Indonesia",
+   "val": 100,
+   "label": "100%"
+  },
+  {
+   "name": "English C2",
+   "val": 85,
+   "label": "C2"
+  },
+  {
+   "name": "Mengetik",
+   "name_en": "Typing",
+   "val": 74,
+   "label": "74wpm"
+  }
+ ],
+ "work": [
+  {
+   "period": "MAR 2025 — SEKARANG",
+   "period_en": "MAR 2025 — PRESENT",
+   "role": "IT SUPPORT",
+   "org": "BPRS Barkah Gemadana",
+   "desc": "Troubleshooting, maintenance, instalasi & pengelolaan infrastruktur IT, server, virtual account, dan software/hardware kantor. Membantu administrasi, perpajakan, serta penyusunan laporan periodik.",
+   "desc_en": "Troubleshooting, maintenance, installation & management of IT infrastructure, servers, virtual accounts, and office hardware/software. Assisting with administration, taxation, and periodic reports.",
+   "tags": "IT Support, Server, Infrastructure",
+   "active": true
+  },
+  {
+   "period": "MEI – AGU 2024",
+   "period_en": "MAY – AUG 2024",
+   "role": "CLOUD SUPPORT",
+   "org": "PT. Helios Informatika Nusantara",
+   "desc": "Upgrade aplikasi kantoran pada device karyawan perusahaan klien. Migrasi e-mail dan IT support. Anggota CTI Group.",
+   "desc_en": "Upgraded office applications on client employee devices. Email migration and IT support. Member of CTI Group.",
+   "tags": "Cloud, M365, Migration",
+   "active": false
+  },
+  {
+   "period": "OKT 2022 – OKT 2023",
+   "period_en": "OCT 2022 – OCT 2023",
+   "role": "ICT STAFF",
+   "org": "Masjid Imam Syafi'i Banjarmasin",
+   "desc": "Merancang, membangun, mengelola & mengembangkan website dan media sosial masjid. Dokumentasi kegiatan (cetak, artikel, video). Membantu administrasi.",
+   "desc_en": "Designed, built, managed & developed mosque website and social media. Activity documentation (print, articles, video). Assisted with administration.",
+   "tags": "Web Dev, CMS, Social Media",
+   "active": false
+  },
+  {
+   "period": "SEP 2018 – FEB 2019",
+   "role": "DIGITAL MARKETER",
+   "org": "PT. IndiHome (Telkom)",
+   "desc": "Riset perilaku media sosial dari audiens target. Mendesain poster dan memasarkan produk Indihome secara hybrid (online & offline).",
+   "desc_en": "Researched social media behavior of target audiences. Designed posters and marketed Indihome products through hybrid channels.",
+   "tags": "Marketing, Design, Research",
+   "active": false
+  }
+ ],
+ "org": [
+  {
+   "period": "2017 – 2022",
+   "role": "SEKRETARIS",
+   "role_en": "SECRETARY",
+   "org": "Remaja Masjid Imam Syafi'i Banjarmasin",
+   "desc": "Perencanaan kegiatan, pembuatan proposal, memandu rapat. Pelaporan keuangan & output kegiatan pasca-acara, pengarsipan berkas penting.",
+   "desc_en": "Event planning, proposal writing, leading meetings. Financial reporting & post-event output, filing important documents.",
+   "tags": "Secretariat, Admin, Finance",
+   "active": false
+  }
+ ],
+ "edu": [
+  {
+   "inst": "Politeknik Negeri Banjarmasin",
+   "deg": "D3 Teknik Informatika · 2019–2022",
+   "deg_en": "D3 Information Technology · 2019–2022",
+   "meta": "IPK 3.63/4.00 — Predikat Dengan Pujian",
+   "meta_en": "GPA 3.63/4.00 — Graduated with Distinction"
+  },
+  {
+   "inst": "SMKN 4 Banjarmasin",
+   "deg": "Rekayasa Perangkat Lunak · 2016–2018",
+   "deg_en": "Software Engineering · 2016–2018",
+   "meta": "Nilai rata-rata: 83/100",
+   "meta_en": "Average score: 83/100"
+  }
+ ],
+ "certs": [
+  {
+   "name": "Ijazah D3 Teknik Informatika",
+   "title": "Ijazah D3 Teknik Informatika",
+   "issuer": "Politeknik Negeri Banjarmasin",
+   "issuer_short": "POLITEKNIK NEGERI BJM",
+   "cat": "akademik",
+   "year": "2022",
+   "date": "2022",
+   "emoji": "🎓",
+   "desc": "Ijazah Diploma III. IPK 3.63/4.00. Predikat: Dengan Pujian (Cum Laude). Gelar: A.Md.Kom.",
+   "desc_en": ""
+  },
+  {
+   "name": "Kompetensi Junior Programming",
+   "title": "Sertifikat Kompetensi — Junior Programming",
+   "issuer": "BNSP via LSP TIK Indonesia",
+   "issuer_short": "BNSP — LSP TIK INDONESIA",
+   "cat": "profesi",
+   "year": "2019",
+   "date": "2019",
+   "emoji": "🏅",
+   "desc": "Sertifikat Kompetensi BNSP. Bidang: Software Development. Kualifikasi: Junior Programming. No: 72300 4112 0036303 2019.",
+   "desc_en": ""
+  },
+  {
+   "name": "Pelatihan Dasar Perbankan Syariah",
+   "title": "Pelatihan Dasar Perbankan Syariah",
+   "issuer": "PT. BPRS Barkah Gemadana",
+   "issuer_short": "BPRS BARKAH GEMADANA",
+   "cat": "perbankan",
+   "year": "2025",
+   "date": "Juni 2025",
+   "emoji": "🏦",
+   "desc": "Pelatihan internal. 14–15 Juni 2025, Kertak Hanyar. No: 222.13/BPRS-BGD/6/2025.",
+   "desc_en": ""
+  },
+  {
+   "name": "AI for Bankers Workshop",
+   "title": "AI for Bankers",
+   "issuer": "Himbarsi DPW Jawa Barat",
+   "issuer_short": "HIMBARSI DPW JABAR",
+   "cat": "perbankan",
+   "year": "2025",
+   "date": "22 Juli 2025",
+   "emoji": "🤖",
+   "desc": "Workshop Perbankan: AI for Bankers. Bandung, 22 Juli 2025. No: B-180/Bid-PSDI/himbarsi-JB/VII/2025.",
+   "desc_en": ""
+  },
+  {
+   "name": "Penyelenggaraan TI BPR/BPRS",
+   "title": "Penyelenggaraan TI BPR/BPRS",
+   "issuer": "CV Meta Dinamika",
+   "issuer_short": "CV META DINAMIKA",
+   "cat": "perbankan",
+   "year": "2026",
+   "date": "8 Jan 2026",
+   "emoji": "💻",
+   "desc": "Training PTI BPR & BPRS sesuai POJK 34/2025 & PADK 43/2025. Bandung, 8 Januari 2026.",
+   "desc_en": ""
+  },
+  {
+   "name": "TOEIC Score 870 / 990",
+   "title": "TOEIC Score 870",
+   "issuer": "ETS — Politeknik Negeri Banjarmasin",
+   "issuer_short": "ETS — POLNES BJM",
+   "cat": "bahasa",
+   "year": "2022",
+   "date": "Sep 2022",
+   "emoji": "🌐",
+   "desc": "TOEIC Listening & Reading. Total: 870/990. Listening: 480 | Reading: 390. Percentile L 91–95%.",
+   "desc_en": ""
+  },
+  {
+   "name": "EF SET — C2 Proficient (72/100)",
+   "title": "EF SET Certificate C2 Proficient",
+   "issuer": "EF Education First",
+   "issuer_short": "EF EDUCATION FIRST",
+   "cat": "bahasa",
+   "year": "2024",
+   "date": "Okt 2024",
+   "emoji": "📜",
+   "desc": "EF SET English Certificate. Score: 72/100 = C2 Proficient. Reading: C2 | Listening: C2. Valid hingga Okt 2027.",
+   "desc_en": ""
+  },
+  {
+   "name": "TOEFL Score 570",
+   "title": "TOEFL Score 570",
+   "issuer": "Brighten English Pare Kediri",
+   "issuer_short": "BRIGHTEN ENGLISH PARE",
+   "cat": "bahasa",
+   "year": "2023",
+   "date": "Agu 2023",
+   "emoji": "📝",
+   "desc": "TOEFL ITP. Total: 570/677. Listening: 60 | Structure: 57 | Reading: 54. Valid until Aug 2025.",
+   "desc_en": ""
+  },
+  {
+   "name": "Belajar Dasar Visualisasi Data",
+   "title": "Belajar Dasar Visualisasi Data",
+   "issuer": "Dicoding Indonesia",
+   "issuer_short": "DICODING INDONESIA",
+   "cat": "pelatihan",
+   "year": "2024",
+   "date": "Mar 2024",
+   "emoji": "📊",
+   "desc": "Sertifikat kelulusan kelas Belajar Dasar Visualisasi Data. Valid hingga 3 Maret 2027. Kode: N9ZOO1OQRZG5.",
+   "desc_en": ""
+  },
+  {
+   "name": "Pesantren Multimedia Ramadan",
+   "title": "Pesantren Multimedia Ramadan ke-5",
+   "issuer": "Rifqan TV",
+   "issuer_short": "RIFQAN TV",
+   "cat": "pelatihan",
+   "year": "2023",
+   "date": "Apr 2023",
+   "emoji": "🎥",
+   "desc": "Peserta Pesantren Multimedia Ramadan ke-5 1444H. 07–09 April 2023.",
+   "desc_en": ""
+  },
+  {
+   "name": "Kompetensi RPL — Nilai 82.58",
+   "title": "Sertifikat Kompetensi RPL",
+   "issuer": "Solusindo Teknotama — SMKN 4 Bjm",
+   "issuer_short": "SOLUSINDO TEKNOTAMA",
+   "cat": "profesi",
+   "year": "2018",
+   "date": "Mar 2018",
+   "emoji": "⚙️",
+   "desc": "Kompetensi Keahlian RPL. Nilai: 82.58. Kualifikasi: KOMPETEN. No: 422/164.a-SMKN.4/2018.",
+   "desc_en": ""
+  },
+  {
+   "name": "Perakitan Laptop Wearnes NE-1007",
+   "title": "Perakitan Laptop Wearnes NE-1007",
+   "issuer": "Wearnes Kalimantan",
+   "issuer_short": "WEARNES KALIMANTAN",
+   "cat": "pelatihan",
+   "year": "2015",
+   "date": "Nov 2015",
+   "emoji": "🔧",
+   "desc": "Pelatihan Perakitan Laptop Wearnes NE-1007. 28 November 2015 di SMKN 4 Banjarmasin.",
+   "desc_en": ""
+  }
+ ],
+ "blog": [
+  {
+   "title": "KENAPA IT SUPPORT DI BANK ITU BERBEDA?",
+   "cat": "TECH",
+   "date": "2025-05-15",
+   "readtime": 5,
+   "excerpt": "Pengalaman kerja sebagai IT Support di BPRS mengajarkan banyak hal: regulasi OJK, sistem core banking, virtual account, hingga perpajakan digital...",
+   "body": "Pengalaman kerja sebagai IT Support di BPRS mengajarkan banyak hal yang tidak ada di perkuliahan: regulasi OJK, sistem core banking, virtual account, hingga perpajakan digital. Beda level tantangannya.",
+   "url": "",
+   "draft": false
+  },
+  {
+   "title": "AI UNTUK PERBANKAN: PELUANG ATAU ANCAMAN?",
+   "cat": "OPINI",
+   "date": "2025-07-22",
+   "readtime": 7,
+   "excerpt": "Setelah workshop \"AI for Bankers\" oleh himbarsi, perspektif saya berubah tentang bagaimana AI akan mengubah industri perbankan syariah di Indonesia...",
+   "body": "Setelah mengikuti workshop AI for Bankers oleh himbarsi, perspektif saya berubah tentang bagaimana AI akan mengubah industri perbankan syariah di Indonesia. Tidak seseram yang dibayangkan.",
+   "url": "",
+   "draft": false
+  },
+  {
+   "title": "TIPS BELAJAR TYPING SAMPAI 74 WPM",
+   "cat": "GABUT",
+   "date": "2024-11-20",
+   "readtime": 4,
+   "excerpt": "Orang-orang bilang mau ngetik cepat harus latihan setiap hari. Tapi saya malah naikin WPM dengan cara yang agak berbeda dan mungkin terdengar gak masuk akal...",
+   "body": "Orang bilang harus latihan tiap hari. Saya malah naiknya justru dengan cara yang agak aneh dan mungkin terdengar kontra-intuitif. Tapi hasilnya nyata.",
+   "url": "",
+   "draft": false
+  }
+ ],
+ "portfolio": [
+  {
+   "icon": "🗃",
+   "stack": "PHP · MYSQL · K-MEANS",
+   "title": "SPK Kelayakan Raskin",
+   "title_en": "SPK Raskin Eligibility",
+   "desc": "Sistem Pendukung Keputusan pengelompokan kelayakan penerima beras miskin dengan metode K-Means berbasis website. Tugas Akhir D3 Teknik Informatika.",
+   "desc_en": "Decision Support System for classifying raskin recipient eligibility using K-Means clustering. Final Project for D3 IT.",
+   "tags": "PHP, MySQL, K-Means, Bootstrap",
+   "url": "",
+   "status": "private"
+  },
+  {
+   "icon": "🕌",
+   "stack": "CMS · WORDPRESS",
+   "title": "Website Masjid Imam Syafi'i",
+   "title_en": "Masjid Imam Syafi'i Website",
+   "desc": "Membangun & mengelola website dan media sosial Masjid Imam Syafi'i Banjarmasin. Sistem artikel, dokumentasi kegiatan, dan pengelolaan konten digital.",
+   "desc_en": "Built & managed the website and social media of Masjid Imam Syafi'i Banjarmasin.",
+   "tags": "WordPress, CMS, Social Media",
+   "url": "",
+   "status": "live"
+  }
+ ],
+ "contact": {
+  "formspree": "https://formspree.io/f/mwkgwzkq",
+  "wa": "6285654220922",
+  "collab_card": true
+ }
+}
