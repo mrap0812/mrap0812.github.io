@@ -17,6 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
+/* LEGACY TOKEN ALIASES (cv2 merge used these without defining them) */
+:root{--px:'Press Start 2P',monospace;--vt:'VT323',monospace;--teal:var(--A);--teal-dim:var(--AL);--gold:var(--AH);--text-1:var(--P);--text-2:var(--PM);--text-3:var(--PD);--ease:cubic-bezier(.4,0,.2,1)}
 /* ACCENT PALETTES */
 [data-accent="amber"]  { --A:#F5A623;--AH:#FFD166;--AL:#A86E15;--AG:rgba(245,166,35,.09);--AGLOW:rgba(245,166,35,.28) }
 [data-accent="cyan"]   { --A:#22D3EE;--AH:#67E8F9;--AL:#0E7490;--AG:rgba(34,211,238,.09);--AGLOW:rgba(34,211,238,.28) }
@@ -29,7 +31,7 @@
 /* DARK THEME */
 [data-theme="dark"] {
   --BG0:#050402;--BG1:#0C0903;--BG2:#130E05;--BG3:#1C1508;--BG4:#241C0B;
-  --P:#EAD9BA;--PM:#C4AB87;--PD:#8C7A5E;
+  --P:#EAD9BA;--PM:#CDB892;--PD:#A8946F;
   --BDR:rgba(245,166,35,.14);--BDRH:rgba(245,166,35,.45);
   --CARD:#130E05;--CARD2:#1C1508;--CARDHV:#1C1508;
   --NAV:rgba(5,4,2,.92);--SCAN:rgba(0,0,0,.052);
@@ -41,7 +43,7 @@
 /* LIGHT THEME */
 [data-theme="light"] {
   --BG0:#FBF8F1;--BG1:#F4EFE3;--BG2:#ECE5D4;--BG3:#E3DAC6;--BG4:#D9CEB6;
-  --P:#1E1509;--PM:#3D2E14;--PD:#7A6950;
+  --P:#1E1509;--PM:#3D2E14;--PD:#62533B;
   --BDR:rgba(100,70,20,.2);--BDRH:rgba(100,70,20,.5);
   --CARD:#ECE5D4;--CARD2:#E3DAC6;--CARDHV:#DDD4BE;
   --NAV:rgba(251,248,241,.95);--SCAN:rgba(0,0,0,.01);
@@ -1368,6 +1370,29 @@ nav.scrolled{border-bottom-color:rgba(0,229,184,.3);}
 .hp-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
 [hidden]{display:none!important}
 html,body{overflow-x:clip;max-width:100%}
+/* nav: legacy rule shrank labels to 6px pixel font — readable + 32px tap targets */
+.nav-links a{font-family:'VT323',monospace!important;font-size:17px!important;letter-spacing:1.5px;padding:6px 9px!important;min-height:32px;display:inline-flex;align-items:center;color:var(--PM)}
+.nav-links a:hover,.nav-links a.active{color:var(--A)}
+.lang-btn{min-height:28px;min-width:34px;font-size:11px}
+.hbg{width:38px!important;height:38px!important}
+.ival a,.sr{display:inline-block;padding:4px 0}
+/* github live meta + repo cards */
+.prgh{display:flex;flex-wrap:wrap;gap:12px;font-family:'VT323',monospace;font-size:15px;color:var(--PD);letter-spacing:1px;margin:10px 0 2px}
+.prgh:empty{display:none}
+.prgh i{display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:0}
+.rpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.rpc{display:block;position:relative;text-decoration:none;color:inherit;border:1px solid var(--BDR);background:var(--CARD);padding:14px 16px;transition:border-color .2s,transform .15s,box-shadow .2s}
+.rpc:hover,.rpc:focus-visible{border-color:var(--A);transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--AL)}
+.rpn{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--A);line-height:1.8;word-break:break-word}
+.rpn small{font-family:'VT323',monospace;font-size:13px;color:var(--PD)}
+.rpd{font-size:13px;color:var(--PM);margin-top:6px;line-height:1.6}
+.rph{position:absolute;top:10px;right:12px;font-family:'VT323',monospace;font-size:15px;color:var(--A);border:1px solid var(--BDR);padding:0 6px}
+.rph:hover{background:var(--AG)}
+/* contrast fixes (axe) */
+.ilbl,.prtl,.skt,.tlp{color:var(--A)!important}
+.sh-n{color:var(--A)!important;opacity:.7!important}
+.gm-empty{color:var(--PD)!important;opacity:1!important}
+.prl{display:flex;flex-wrap:wrap;gap:8px}
 </style>
 </head>
 <body>
@@ -1470,7 +1495,7 @@ html,body{overflow-x:clip;max-width:100%}
     </div>
     <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">☽</button>
     <button class="custom-btn"               onclick="toggleCust()"  title="Customize">⚙</button>
-    <button class="hbg" id="hbg"><span></span><span></span><span></span></button>
+    <button class="hbg" id="hbg" aria-label="Menu" aria-controls="mnav"><span></span><span></span><span></span></button>
   </div>
 </nav>
 <div class="mnav" id="mnav">
@@ -1625,7 +1650,7 @@ html,body{overflow-x:clip;max-width:100%}
 </section>
 
 <!-- Cert Modal -->
-<div class="mb" id="cmod" role="dialog" aria-modal="true" aria-labelledby="mName" onclick="if(event.target===this)cc2()">
+<div class="mb" id="cmod" role="dialog" aria-modal="true" aria-label="Detail" onclick="if(event.target===this)cc2()">
   <div class="mo">
     <div class="mh">
       <span class="mht" data-id="modal-title">DETAIL SERTIFIKAT</span>
@@ -1673,6 +1698,10 @@ html,body{overflow-x:clip;max-width:100%}
       <div class="sh-e" id="cProjSub"></div>
     </div>
     <div class="pg" id="cProj"></div>
+    <div id="cRepos" class="repos" hidden>
+      <div id="cReposRest"><div class="tl-head" style="margin-top:2.5rem">// REPO LAINNYA DI GITHUB</div><div class="rpg" id="cReposGrid"></div></div>
+      <a id="cReposAll" class="btn" href="https://github.com/mrap0812?tab=repositories" target="_blank" rel="noopener noreferrer" style="margin-top:1.25rem;font-size:15px;padding:6px 14px">⌥ SEMUA REPO GITHUB · <span id="cReposN"></span> ↗</a>
+    </div>
   </div>
 </section>
 
@@ -1959,9 +1988,9 @@ html,body{overflow-x:clip;max-width:100%}
   <div class="ft">M. Ramadhan Adi Putra <span class="fdiv">//</span> Banjarmasin <span class="fdiv">//</span> <span id="fy"></span></div>
   <div class="fsub" data-id="footer-built">Dibuat dengan HTML/CSS/JS · GitHub Pages · 100% Gratis</div>
   <div class="vis-wrap">KUNJUNGANMU: <span class="vis-num" id="visNum">000001</span></div>
-  <div style="font-family:'Press Start 2P',monospace;font-size:8px;color:rgba(255,255,255,.1);letter-spacing:2px;margin-top:12px">↑↑↓↓←→←→BA</div>
+  <div aria-hidden="true" style="font-family:'Press Start 2P',monospace;font-size:8px;color:rgba(255,255,255,.1);letter-spacing:2px;margin-top:12px">↑↑↓↓←→←→BA</div>
 </footer>
-<script type="application/json" id="seedData">{"version":1,"available":true,"hero":{"name":"M. RAMADHAN ADI PUTRA","eyebrow":"PENGGEMAR IT & PENGEMBANG WEB","eyebrow_en":"IT ENTHUSIAST & WEB DEVELOPER","role":"// IT SUPPORT · WEB DEV · DIGITAL MARKETER","role_en":"","bio":"D3 Teknik Informatika — Politeknik Negeri Banjarmasin. Berpengalaman lintas domain: IT infrastructure, web development, cloud migration, dan digital marketing. Aktif di BPRS Barkah Gemadana.","bio_en":"D3 Information Technology — Politeknik Negeri Banjarmasin. Experienced across domains: IT infrastructure, web development, cloud migration, and digital marketing. Currently at BPRS Barkah Gemadana.","status":"TERSEDIA UNTUK KERJA","status_en":"AVAILABLE FOR HIRE","status_off":"SEDANG TIDAK MENERIMA TAWARAN","status_off_en":"NOT AVAILABLE RIGHT NOW","stats":[{"v":"7+","l":"THN PENGALAMAN","l_en":"YRS EXP"},{"v":"3.63","l":"GPA","l_en":""},{"v":"870","l":"TOEIC","l_en":""},{"v":"C2","l":"INGGRIS","l_en":"ENGLISH"}]},"about":{"updated":"TERAKHIR DIPERBARUI 2025","updated_en":"LAST UPDATED 2025","phone":"+62 856 5422 0922","email":"aexpedition@gmail.com","github":"https://github.com/mrap0812","linkedin":"https://linkedin.com/in/mrap0812","location":"Banjarmasin, Kalimantan Selatan","location_en":"Banjarmasin, South Kalimantan","mbti":"ISTJ-T","mbti_title":"The Logistician","mbti_desc":"Logis · Teliti · Bertanggung jawab","mbti_desc_en":"Logical · Thorough · Responsible"},"skills":[{"name":"IT Support","val":90,"label":"90%"},{"name":"Web Dev","val":80,"label":"80%"},{"name":"Database","val":75,"label":"75%"},{"name":"Network","val":70,"label":"70%"},{"name":"Cloud","val":65,"label":"65%"},{"name":"Dig.Mktg","val":72,"label":"72%"}],"langs":[{"name":"Indonesia","val":100,"label":"100%"},{"name":"English C2","val":85,"label":"C2"},{"name":"Mengetik","name_en":"Typing","val":74,"label":"74wpm"}],"work":[{"period":"MAR 2025 — SEKARANG","period_en":"MAR 2025 — PRESENT","role":"IT SUPPORT","org":"BPRS Barkah Gemadana","desc":"Troubleshooting, maintenance, instalasi & pengelolaan infrastruktur IT, server, virtual account, dan software/hardware kantor. Membantu administrasi, perpajakan, serta penyusunan laporan periodik.","desc_en":"Troubleshooting, maintenance, installation & management of IT infrastructure, servers, virtual accounts, and office hardware/software. Assisting with administration, taxation, and periodic reports.","tags":"IT Support, Server, Infrastructure","active":true},{"period":"MEI – AGU 2024","period_en":"MAY – AUG 2024","role":"CLOUD SUPPORT","org":"PT. Helios Informatika Nusantara","desc":"Upgrade aplikasi kantoran pada device karyawan perusahaan klien. Migrasi e-mail dan IT support. Anggota CTI Group.","desc_en":"Upgraded office applications on client employee devices. Email migration and IT support. Member of CTI Group.","tags":"Cloud, M365, Migration","active":false},{"period":"OKT 2022 – OKT 2023","period_en":"OCT 2022 – OCT 2023","role":"ICT STAFF","org":"Masjid Imam Syafi'i Banjarmasin","desc":"Merancang, membangun, mengelola & mengembangkan website dan media sosial masjid. Dokumentasi kegiatan (cetak, artikel, video). Membantu administrasi.","desc_en":"Designed, built, managed & developed mosque website and social media. Activity documentation (print, articles, video). Assisted with administration.","tags":"Web Dev, CMS, Social Media","active":false},{"period":"SEP 2018 – FEB 2019","role":"DIGITAL MARKETER","org":"PT. IndiHome (Telkom)","desc":"Riset perilaku media sosial dari audiens target. Mendesain poster dan memasarkan produk Indihome secara hybrid (online & offline).","desc_en":"Researched social media behavior of target audiences. Designed posters and marketed Indihome products through hybrid channels.","tags":"Marketing, Design, Research","active":false}],"org":[{"period":"2017 – 2022","role":"SEKRETARIS","role_en":"SECRETARY","org":"Remaja Masjid Imam Syafi'i Banjarmasin","desc":"Perencanaan kegiatan, pembuatan proposal, memandu rapat. Pelaporan keuangan & output kegiatan pasca-acara, pengarsipan berkas penting.","desc_en":"Event planning, proposal writing, leading meetings. Financial reporting & post-event output, filing important documents.","tags":"Secretariat, Admin, Finance","active":false}],"edu":[{"inst":"Politeknik Negeri Banjarmasin","deg":"D3 Teknik Informatika · 2019–2022","deg_en":"D3 Information Technology · 2019–2022","meta":"IPK 3.63/4.00 — Predikat Dengan Pujian","meta_en":"GPA 3.63/4.00 — Graduated with Distinction"},{"inst":"SMKN 4 Banjarmasin","deg":"Rekayasa Perangkat Lunak · 2016–2018","deg_en":"Software Engineering · 2016–2018","meta":"Nilai rata-rata: 83/100","meta_en":"Average score: 83/100"}],"certs":[{"name":"Ijazah D3 Teknik Informatika","title":"Ijazah D3 Teknik Informatika","issuer":"Politeknik Negeri Banjarmasin","issuer_short":"POLITEKNIK NEGERI BJM","cat":"akademik","year":"2022","date":"2022","emoji":"🎓","desc":"Ijazah Diploma III. IPK 3.63/4.00. Predikat: Dengan Pujian (Cum Laude). Gelar: A.Md.Kom.","desc_en":""},{"name":"Kompetensi Junior Programming","title":"Sertifikat Kompetensi — Junior Programming","issuer":"BNSP via LSP TIK Indonesia","issuer_short":"BNSP — LSP TIK INDONESIA","cat":"profesi","year":"2019","date":"2019","emoji":"🏅","desc":"Sertifikat Kompetensi BNSP. Bidang: Software Development. Kualifikasi: Junior Programming. No: 72300 4112 0036303 2019.","desc_en":""},{"name":"Pelatihan Dasar Perbankan Syariah","title":"Pelatihan Dasar Perbankan Syariah","issuer":"PT. BPRS Barkah Gemadana","issuer_short":"BPRS BARKAH GEMADANA","cat":"perbankan","year":"2025","date":"Juni 2025","emoji":"🏦","desc":"Pelatihan internal. 14–15 Juni 2025, Kertak Hanyar. No: 222.13/BPRS-BGD/6/2025.","desc_en":""},{"name":"AI for Bankers Workshop","title":"AI for Bankers","issuer":"Himbarsi DPW Jawa Barat","issuer_short":"HIMBARSI DPW JABAR","cat":"perbankan","year":"2025","date":"22 Juli 2025","emoji":"🤖","desc":"Workshop Perbankan: AI for Bankers. Bandung, 22 Juli 2025. No: B-180/Bid-PSDI/himbarsi-JB/VII/2025.","desc_en":""},{"name":"Penyelenggaraan TI BPR/BPRS","title":"Penyelenggaraan TI BPR/BPRS","issuer":"CV Meta Dinamika","issuer_short":"CV META DINAMIKA","cat":"perbankan","year":"2026","date":"8 Jan 2026","emoji":"💻","desc":"Training PTI BPR & BPRS sesuai POJK 34/2025 & PADK 43/2025. Bandung, 8 Januari 2026.","desc_en":""},{"name":"TOEIC Score 870 / 990","title":"TOEIC Score 870","issuer":"ETS — Politeknik Negeri Banjarmasin","issuer_short":"ETS — POLNES BJM","cat":"bahasa","year":"2022","date":"Sep 2022","emoji":"🌐","desc":"TOEIC Listening & Reading. Total: 870/990. Listening: 480 | Reading: 390. Percentile L 91–95%.","desc_en":""},{"name":"EF SET — C2 Proficient (72/100)","title":"EF SET Certificate C2 Proficient","issuer":"EF Education First","issuer_short":"EF EDUCATION FIRST","cat":"bahasa","year":"2024","date":"Okt 2024","emoji":"📜","desc":"EF SET English Certificate. Score: 72/100 = C2 Proficient. Reading: C2 | Listening: C2. Valid hingga Okt 2027.","desc_en":""},{"name":"TOEFL Score 570","title":"TOEFL Score 570","issuer":"Brighten English Pare Kediri","issuer_short":"BRIGHTEN ENGLISH PARE","cat":"bahasa","year":"2023","date":"Agu 2023","emoji":"📝","desc":"TOEFL ITP. Total: 570/677. Listening: 60 | Structure: 57 | Reading: 54. Valid until Aug 2025.","desc_en":""},{"name":"Belajar Dasar Visualisasi Data","title":"Belajar Dasar Visualisasi Data","issuer":"Dicoding Indonesia","issuer_short":"DICODING INDONESIA","cat":"pelatihan","year":"2024","date":"Mar 2024","emoji":"📊","desc":"Sertifikat kelulusan kelas Belajar Dasar Visualisasi Data. Valid hingga 3 Maret 2027. Kode: N9ZOO1OQRZG5.","desc_en":""},{"name":"Pesantren Multimedia Ramadan","title":"Pesantren Multimedia Ramadan ke-5","issuer":"Rifqan TV","issuer_short":"RIFQAN TV","cat":"pelatihan","year":"2023","date":"Apr 2023","emoji":"🎥","desc":"Peserta Pesantren Multimedia Ramadan ke-5 1444H. 07–09 April 2023.","desc_en":""},{"name":"Kompetensi RPL — Nilai 82.58","title":"Sertifikat Kompetensi RPL","issuer":"Solusindo Teknotama — SMKN 4 Bjm","issuer_short":"SOLUSINDO TEKNOTAMA","cat":"profesi","year":"2018","date":"Mar 2018","emoji":"⚙️","desc":"Kompetensi Keahlian RPL. Nilai: 82.58. Kualifikasi: KOMPETEN. No: 422/164.a-SMKN.4/2018.","desc_en":""},{"name":"Perakitan Laptop Wearnes NE-1007","title":"Perakitan Laptop Wearnes NE-1007","issuer":"Wearnes Kalimantan","issuer_short":"WEARNES KALIMANTAN","cat":"pelatihan","year":"2015","date":"Nov 2015","emoji":"🔧","desc":"Pelatihan Perakitan Laptop Wearnes NE-1007. 28 November 2015 di SMKN 4 Banjarmasin.","desc_en":""}],"blog":[{"title":"KENAPA IT SUPPORT DI BANK ITU BERBEDA?","cat":"TECH","date":"2025-05-15","readtime":5,"excerpt":"Pengalaman kerja sebagai IT Support di BPRS mengajarkan banyak hal: regulasi OJK, sistem core banking, virtual account, hingga perpajakan digital...","body":"Pengalaman kerja sebagai IT Support di BPRS mengajarkan banyak hal yang tidak ada di perkuliahan: regulasi OJK, sistem core banking, virtual account, hingga perpajakan digital. Beda level tantangannya.","url":"","draft":false},{"title":"AI UNTUK PERBANKAN: PELUANG ATAU ANCAMAN?","cat":"OPINI","date":"2025-07-22","readtime":7,"excerpt":"Setelah workshop \"AI for Bankers\" oleh himbarsi, perspektif saya berubah tentang bagaimana AI akan mengubah industri perbankan syariah di Indonesia...","body":"Setelah mengikuti workshop AI for Bankers oleh himbarsi, perspektif saya berubah tentang bagaimana AI akan mengubah industri perbankan syariah di Indonesia. Tidak seseram yang dibayangkan.","url":"","draft":false},{"title":"TIPS BELAJAR TYPING SAMPAI 74 WPM","cat":"GABUT","date":"2024-11-20","readtime":4,"excerpt":"Orang-orang bilang mau ngetik cepat harus latihan setiap hari. Tapi saya malah naikin WPM dengan cara yang agak berbeda dan mungkin terdengar gak masuk akal...","body":"Orang bilang harus latihan tiap hari. Saya malah naiknya justru dengan cara yang agak aneh dan mungkin terdengar kontra-intuitif. Tapi hasilnya nyata.","url":"","draft":false}],"portfolio":[{"icon":"🗃","stack":"PHP · MYSQL · K-MEANS","title":"SPK Kelayakan Raskin","title_en":"SPK Raskin Eligibility","desc":"Sistem Pendukung Keputusan pengelompokan kelayakan penerima beras miskin dengan metode K-Means berbasis website. Tugas Akhir D3 Teknik Informatika.","desc_en":"Decision Support System for classifying raskin recipient eligibility using K-Means clustering. Final Project for D3 IT.","tags":"PHP, MySQL, K-Means, Bootstrap","url":"","status":"private"},{"icon":"🕌","stack":"CMS · WORDPRESS","title":"Website Masjid Imam Syafi'i","title_en":"Masjid Imam Syafi'i Website","desc":"Membangun & mengelola website dan media sosial Masjid Imam Syafi'i Banjarmasin. Sistem artikel, dokumentasi kegiatan, dan pengelolaan konten digital.","desc_en":"Built & managed the website and social media of Masjid Imam Syafi'i Banjarmasin.","tags":"WordPress, CMS, Social Media","url":"","status":"live"}],"contact":{"formspree":"https://formspree.io/f/mwkgwzkq","wa":"6285654220922","collab_card":true}}</script>
+<script type="application/json" id="seedData">{"version":1,"available":true,"hero":{"name":"M. RAMADHAN ADI PUTRA","eyebrow":"PENGGEMAR IT & PENGEMBANG WEB","eyebrow_en":"IT ENTHUSIAST & WEB DEVELOPER","role":"// IT SUPPORT","role_en":"","bio":"Lulusan D3 Teknik Informatika Politeknik Negeri Banjarmasin. Berpengalaman dalam mengelola IT infrastructure, web development, cloud migration, dan digital marketing. Aktif di BPRS Barkah Gemadana.","bio_en":"D3 Information Technology, Politeknik Negeri Banjarmasin. Experienced in IT infrastructure, web development, cloud migration, and digital marketing. Currently working at BPRS Barkah Gemadana.","status":"TERBUKA UNTUK BEKERJA","status_en":"AVAILABLE FOR HIRE","status_off":"SEDANG TIDAK MENERIMA TAWARAN","status_off_en":"NOT AVAILABLE RIGHT NOW","stats":[{"v":"7+","l":"THN PENGALAMAN","l_en":"YRS EXP"},{"v":"3.63","l":"GPA","l_en":""},{"v":"870","l":"TOEIC","l_en":""},{"v":"C2","l":"INGGRIS","l_en":"ENGLISH"}]},"about":{"updated":"TERAKHIR DIPERBARUI 2025","updated_en":"LAST UPDATED 2025","phone":"+62 856 5422 0922","email":"aexpedition@gmail.com","github":"https://github.com/mrap0812","linkedin":"https://linkedin.com/in/mrap0812","location":"Banjarmasin, Kalimantan Selatan","location_en":"Banjarmasin, South Kalimantan","mbti":"ISTJ-T","mbti_title":"The Logistician","mbti_desc":"Logis · Teliti","mbti_desc_en":"Logical · Thorough"},"skills":[{"name":"IT Support","val":90,"label":"90%"},{"name":"Web Dev","val":80,"label":"80%"},{"name":"Database","val":75,"label":"75%"},{"name":"Network","val":70,"label":"70%"},{"name":"Cloud","val":65,"label":"65%"},{"name":"Dig.Mktg","val":72,"label":"72%"}],"langs":[{"name":"Indonesia","val":100,"label":"100%"},{"name":"English C2","val":85,"label":"C2"},{"name":"Mengetik","name_en":"Typing","val":74,"label":"74wpm"}],"work":[{"period":"MAR 2025 — SEKARANG","period_en":"MAR 2025 — PRESENT","role":"IT SUPPORT","org":"BPRS Barkah Gemadana","desc":"Troubleshooting, maintenance, instalasi & pengelolaan infrastruktur IT, server, virtual account, dan software/hardware kantor. Membantu administrasi, perpajakan, serta penyusunan laporan periodik.","desc_en":"Troubleshooting, maintenance, installation & management of IT infrastructure, servers, virtual accounts, and office hardware/software. Assisting with administration, taxation, and periodic reports.","tags":"IT Support, Server, Infrastructure","active":true},{"period":"MEI – AGU 2024","period_en":"MAY – AUG 2024","role":"CLOUD SUPPORT","org":"PT. Helios Informatika Nusantara","desc":"Upgrade aplikasi kantoran pada device karyawan perusahaan klien. Migrasi e-mail dan IT support. Anggota CTI Group.","desc_en":"Upgraded office applications on client employee devices. Email migration and IT support. Member of CTI Group.","tags":"Cloud, M365, Migration","active":false},{"period":"OKT 2022 – OKT 2023","period_en":"OCT 2022 – OCT 2023","role":"ICT STAFF","org":"Masjid Imam Syafi'i Banjarmasin","desc":"Merancang, membangun, mengelola & mengembangkan website dan media sosial masjid. Dokumentasi kegiatan (cetak, artikel, video). Membantu administrasi.","desc_en":"Designed, built, managed & developed mosque website and social media. Activity documentation (print, articles, video). Assisted with administration.","tags":"Web Dev, CMS, Social Media","active":false},{"period":"SEP 2018 – FEB 2019","role":"DIGITAL MARKETER","org":"PT. IndiHome (Telkom)","desc":"Riset perilaku media sosial dari audiens target. Mendesain poster dan memasarkan produk Indihome secara hybrid (online & offline).","desc_en":"Researched social media behavior of target audiences. Designed posters and marketed Indihome products through hybrid channels.","tags":"Marketing, Design, Research","active":false}],"org":[{"period":"2017 - 2022","role":"SEKRETARIS","role_en":"SECRETARY","org":"Remaja Masjid Imam Syafi'i Banjarmasin","desc":"Perencanaan kegiatan, pembuatan proposal, memandu rapat. Pelaporan keuangan & output kegiatan pasca-acara, pengarsipan berkas penting.","desc_en":"Event planning, proposal writing, leading meetings. Financial reporting & post-event output, filing important documents.","tags":"Secretariat, Admin, Finance","active":false}],"edu":[{"inst":"Politeknik Negeri Banjarmasin","deg":"D3 Teknik Informatika · 2019–2022","deg_en":"D3 Information Technology · 2019–2022","meta":"IPK 3.63/4.00 - Predikat Dengan Pujian","meta_en":"GPA 3.63/4.00 - Graduated with Distinction"},{"inst":"SMKN 4 Banjarmasin","deg":"Rekayasa Perangkat Lunak · 2016–2018","deg_en":"Software Engineering · 2016–2018","meta":"Nilai rata-rata: 83/100","meta_en":"Average score: 83/100"}],"certs":[{"name":"Ijazah D3 Teknik Informatika","title":"Ijazah D3 Teknik Informatika","issuer":"Politeknik Negeri Banjarmasin","issuer_short":"POLITEKNIK NEGERI BJM","cat":"akademik","year":"2022","date":"2022","emoji":"🎓","desc":"Ijazah Diploma III. IPK 3.63/4.00. Predikat: Dengan Pujian (Cum Laude). Gelar: A.Md.Kom.","desc_en":""},{"name":"Kompetensi Junior Programming","title":"Sertifikat Kompetensi — Junior Programming","issuer":"BNSP via LSP TIK Indonesia","issuer_short":"BNSP — LSP TIK INDONESIA","cat":"profesi","year":"2019","date":"2019","emoji":"🏅","desc":"Sertifikat Kompetensi BNSP. Bidang: Software Development. Kualifikasi: Junior Programming. No: 72300 4112 0036303 2019.","desc_en":""},{"name":"Pelatihan Dasar Perbankan Syariah","title":"Pelatihan Dasar Perbankan Syariah","issuer":"PT. BPRS Barkah Gemadana","issuer_short":"BPRS BARKAH GEMADANA","cat":"perbankan","year":"2025","date":"Juni 2025","emoji":"🏦","desc":"Pelatihan internal. 14–15 Juni 2025, Kertak Hanyar. No: 222.13/BPRS-BGD/6/2025.","desc_en":""},{"name":"AI for Bankers Workshop","title":"AI for Bankers","issuer":"Himbarsi DPW Jawa Barat","issuer_short":"HIMBARSI DPW JABAR","cat":"perbankan","year":"2025","date":"22 Juli 2025","emoji":"🤖","desc":"Workshop Perbankan: AI for Bankers. Bandung, 22 Juli 2025. No: B-180/Bid-PSDI/himbarsi-JB/VII/2025.","desc_en":""},{"name":"Penyelenggaraan TI BPR/BPRS","title":"Penyelenggaraan TI BPR/BPRS","issuer":"CV Meta Dinamika","issuer_short":"CV META DINAMIKA","cat":"perbankan","year":"2026","date":"8 Jan 2026","emoji":"💻","desc":"Training PTI BPR & BPRS sesuai POJK 34/2025 & PADK 43/2025. Bandung, 8 Januari 2026.","desc_en":""},{"name":"TOEIC Score 870 / 990","title":"TOEIC Score 870","issuer":"ETS — Politeknik Negeri Banjarmasin","issuer_short":"ETS — POLNES BJM","cat":"bahasa","year":"2022","date":"Sep 2022","emoji":"🌐","desc":"TOEIC Listening & Reading. Total: 870/990. Listening: 480 | Reading: 390. Percentile L 91–95%.","desc_en":""},{"name":"EF SET — C2 Proficient (72/100)","title":"EF SET Certificate C2 Proficient","issuer":"EF Education First","issuer_short":"EF EDUCATION FIRST","cat":"bahasa","year":"2024","date":"Okt 2024","emoji":"📜","desc":"EF SET English Certificate. Score: 72/100 = C2 Proficient. Reading: C2 | Listening: C2. Valid hingga Okt 2027.","desc_en":""},{"name":"TOEFL Score 570","title":"TOEFL Score 570","issuer":"Brighten English Pare Kediri","issuer_short":"BRIGHTEN ENGLISH PARE","cat":"bahasa","year":"2023","date":"Agu 2023","emoji":"📝","desc":"TOEFL ITP. Total: 570/677. Listening: 60 | Structure: 57 | Reading: 54. Valid until Aug 2025.","desc_en":""},{"name":"Belajar Dasar Visualisasi Data","title":"Belajar Dasar Visualisasi Data","issuer":"Dicoding Indonesia","issuer_short":"DICODING INDONESIA","cat":"pelatihan","year":"2024","date":"Mar 2024","emoji":"📊","desc":"Sertifikat kelulusan kelas Belajar Dasar Visualisasi Data. Valid hingga 3 Maret 2027. Kode: N9ZOO1OQRZG5.","desc_en":""},{"name":"Pesantren Multimedia Ramadan","title":"Pesantren Multimedia Ramadan ke-5","issuer":"Rifqan TV","issuer_short":"RIFQAN TV","cat":"pelatihan","year":"2023","date":"Apr 2023","emoji":"🎥","desc":"Peserta Pesantren Multimedia Ramadan ke-5 1444H. 07–09 April 2023.","desc_en":""},{"name":"Kompetensi RPL — Nilai 82.58","title":"Sertifikat Kompetensi RPL","issuer":"Solusindo Teknotama — SMKN 4 Bjm","issuer_short":"SOLUSINDO TEKNOTAMA","cat":"profesi","year":"2018","date":"Mar 2018","emoji":"⚙️","desc":"Kompetensi Keahlian RPL. Nilai: 82.58. Kualifikasi: KOMPETEN. No: 422/164.a-SMKN.4/2018.","desc_en":""},{"name":"Perakitan Laptop Wearnes NE-1007","title":"Perakitan Laptop Wearnes NE-1007","issuer":"Wearnes Kalimantan","issuer_short":"WEARNES KALIMANTAN","cat":"pelatihan","year":"2015","date":"Nov 2015","emoji":"🔧","desc":"Pelatihan Perakitan Laptop Wearnes NE-1007. 28 November 2015 di SMKN 4 Banjarmasin.","desc_en":""}],"blog":[],"portfolio":[{"icon":"🏦","status":"live","title":"Website BPRS Barkah Gemadana","stack":"Laravel + Filament","desc":"Mengelola & mengupgrade website BPRS Barkah Gemadana. Sistem artikel, dokumentasi kegiatan, simulasi perhitungan deposito, layanan pengaduan, dll.","tags":"","url":"https://bprsbgd.com","title_en":"BPRS Barkah Gemadana's Website","repo":""},{"icon":"⚡","stack":"JAVASCRIPT · WEB","title":"Pantau PLN Banjarmasin","title_en":"Pantau PLN Banjarmasin","desc":"Situs warga untuk memantau jadwal pemadaman bergilir PLN di Banjarmasin (ULP Lambung Mangkurat & Ahmad Yani), lengkap dengan gim satir.","desc_en":"Community site tracking rolling power outages in Banjarmasin (PLN ULP Lambung Mangkurat & Ahmad Yani), with a satirical mini game.","tags":"JavaScript, Civic Tech, GitHub Pages","url":"https://mrap0812.github.io/pantau-pln-banjarmasin/","repo":"pantau-pln-banjarmasin","status":"live"},{"icon":"🗃","stack":"PHP · MYSQL · K-MEANS","title":"SPK Kelayakan Raskin","title_en":"SPK Raskin Eligibility","desc":"Sistem Pendukung Keputusan pengelompokan kelayakan penerima beras miskin dengan metode K-Means berbasis website. Tugas Akhir D3 Teknik Informatika.","desc_en":"Decision Support System for classifying raskin recipient eligibility using K-Means clustering. Final Project for D3 IT.","tags":"PHP, MySQL, K-Means, Bootstrap","url":"https://mrap0812.github.io/ta-poliban2022/","status":"live","repo":"ta-poliban2022"},{"icon":"🕌","stack":"PHP · CMS · WEB","title":"Website Masjid Imam Syafi'i","title_en":"Masjid Imam Syafi'i Website","desc":"Membangun & mengelola website dan media sosial Masjid Imam Syafi'i Banjarmasin. Sistem artikel, dokumentasi kegiatan, dan pengelolaan konten digital.","desc_en":"Built & managed the website and social media of Masjid Imam Syafi'i Banjarmasin.","tags":"WordPress, CMS, Social Media","url":"https://mrap0812.github.io/mis-demo/","status":"live","repo":"mis-demo"}],"contact":{"formspree":"https://formspree.io/f/mwkgwzkq","wa":"6285654220922","collab_card":true},"github":{"user":"mrap0812","show":true,"max":6,"forks":false,"hide":"","notes":[]}}</script>
 <script>
 /* ════════════════════════════════════════════
    CONTENT ENGINE — renders every editable section from data.json
@@ -2008,6 +2037,8 @@ const CONTENT = (function () {
     catch (e) { return d; }
   };
   let certFilter = 'all';
+  const ghUser = () => String((DATA.github || {}).user || 'mrap0812').replace(/[^\w-]/g, '');
+  const repoName = r => { r = String(r || '').trim(); if (!r) return ''; const m = r.match(/github\.com\/[^/]+\/([\w.-]+)/i); return (m ? m[1] : r).replace(/\.git$/, '').replace(/[^\w.-]/g, ''); };
 
   function timeline(list) {
     return (list || []).map((w, i) => `
@@ -2092,15 +2123,18 @@ const CONTENT = (function () {
     /* PORTFOLIO */
     const btn = 'font-size:14px;padding:5px 14px';
     const projs = (D.portfolio || []).map((p, i) => {
-      const u = safeUrl(p.url);
-      const act = p.status === 'private' ? `<span class="btn" style="${btn};opacity:.45;cursor:default">⊘ ${T2('PRIVAT', 'PRIVATE')}</span>`
-        : p.status === 'wip' ? `<span class="btn" style="${btn};opacity:.6;cursor:default">⟳ ${T2('DALAM PENGERJAAN', 'IN PROGRESS')}</span>`
-        : u ? `<a href="${esc(u)}"${ext(u)} class="btn" style="${btn}">↗ ${T2('KUNJUNGI', 'VISIT')}</a>` : '';
+      const u = safeUrl(p.url), rn = repoName(p.repo), ru = rn ? `https://github.com/${ghUser()}/${rn}` : '';
+      const btns = [];
+      if (p.status === 'private') btns.push(`<span class="btn" style="${btn};opacity:.45;cursor:default">⊘ ${T2('PRIVAT', 'PRIVATE')}</span>`);
+      else if (p.status === 'wip' && !u) btns.push(`<span class="btn" style="${btn};opacity:.6;cursor:default">⟳ ${T2('DALAM PENGERJAAN', 'IN PROGRESS')}</span>`);
+      if (u && p.status !== 'private') btns.push(`<a href="${esc(u)}"${ext(u)} class="btn btn-s" style="${btn}">↗ ${T2('DEMO', 'DEMO')}</a>`);
+      if (ru) btns.push(`<a href="${esc(ru)}" target="_blank" rel="noopener noreferrer" class="btn" style="${btn}">⌥ ${T2('KODE', 'CODE')}</a>`);
       return `<div class="prc rv" style="transition-delay:${Math.min(i * 0.1, 0.4)}s">
         <div class="prth"><span class="prti">${esc(p.icon || '◆')}</span><span class="prtl">${esc(p.stack)}</span></div>
         <div class="prb"><div class="prn">${esc(L(p, 'title'))}</div><div class="prd">${esc(L(p, 'desc'))}</div>
         <div class="prts">${tagList(p.tags).map((t, j) => `<span class="tag${j === 0 ? ' ta' : ''}">${esc(t)}</span>`).join('')}</div>
-        <div class="prl">${act}</div></div></div>`;
+        ${rn ? `<div class="prgh" data-repo="${esc(rn)}"></div>` : ''}
+        <div class="prl">${btns.join('')}</div></div></div>`;
     });
     if (c.collab_card !== false) projs.push(`<div class="prc rv">
         <div class="prth"><span class="prti" style="opacity:.25">+</span><span class="prtl">${T2('TERBUKA UNTUK KOLABORASI', 'OPEN FOR COLLABORATION')}</span></div>
@@ -2130,10 +2164,62 @@ const CONTENT = (function () {
   /* Re-attach reveal + skill bars for freshly rendered nodes */
   let booted = false;
   function afterRender() {
+    ghApply();
     if (!booted) return; // first paint: main script's observers pick everything up
     document.querySelectorAll('.rv:not(.in)').forEach(el => { if (typeof revObs !== 'undefined') revObs.observe(el); });
     requestAnimationFrame(() => document.querySelectorAll('.rv.in .skf').forEach(b => { b.style.width = b.dataset.w + '%'; }));
   }
+
+  /* ── GITHUB: live repo data (public API, cached 30 min) ── */
+  let GH = null;
+  const LANG_C = { JavaScript: '#f1e05a', TypeScript: '#3178c6', PHP: '#4F5D95', HTML: '#e34c26', CSS: '#563d7c', Python: '#3572A5', Java: '#b07219', Kotlin: '#A97BFF', 'C#': '#178600', Go: '#00ADD8', Dart: '#00B4AB', Vue: '#41b883', Shell: '#89e051' };
+  const ago = iso => {
+    const d = (Date.now() - new Date(iso)) / 864e5;
+    if (d < 1) return T2('hari ini', 'today');
+    if (d < 30) return Math.floor(d) + T2(' hari lalu', 'd ago');
+    if (d < 365) return Math.floor(d / 30) + T2(' bln lalu', 'mo ago');
+    return Math.floor(d / 365) + T2(' thn lalu', 'y ago');
+  };
+  const metaLine = r => [
+    r.language ? `<span><i style="background:${LANG_C[r.language] || 'var(--A)'}"></i>${esc(r.language)}</span>` : '',
+    `<span>★ ${r.stars}</span>`,
+    `<span>${T2('update', 'updated')} ${esc(ago(r.pushed))}</span>`
+  ].join('');
+  function ghLoad() {
+    const g = DATA.github || {}; if (g.show === false) return;
+    const user = ghUser(), KEY = 'mrap_gh_v1';
+    let c = null; try { c = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (c && c.user === user) { GH = c.data; ghApply(); if (Date.now() - c.t < 30 * 60e3) return; }
+    fetch(`https://api.github.com/users/${user}/repos?per_page=100&sort=pushed`, { headers: { Accept: 'application/vnd.github+json' } })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(list => {
+        GH = list.map(r => ({ name: r.name, desc: r.description || '', url: r.html_url, home: r.homepage || (r.has_pages ? `https://${user}.github.io/${r.name}/` : ''), language: r.language, stars: r.stargazers_count, fork: r.fork, archived: r.archived, empty: r.size === 0, pushed: r.pushed_at }));
+        try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), user, data: GH })); } catch (e) {}
+        ghApply();
+      }).catch(() => {});
+  }
+  function ghApply() {
+    const box = $('cRepos'), g = DATA.github || {};
+    if (!box) return;
+    if (!GH || g.show === false) { box.hidden = true; return; }
+    const by = Object.fromEntries(GH.map(r => [r.name.toLowerCase(), r]));
+    document.querySelectorAll('.prgh[data-repo]').forEach(el => { const r = by[el.dataset.repo.toLowerCase()]; el.innerHTML = r ? metaLine(r) : ''; });
+    const featured = new Set((DATA.portfolio || []).map(p => repoName(p.repo).toLowerCase()).filter(Boolean));
+    const hide = new Set(tagList(g.hide).map(x => x.toLowerCase()).concat([(ghUser() + '.github.io').toLowerCase()]));
+    const notes = Object.fromEntries((g.notes || []).map(n => [String(n.name || '').toLowerCase(), n]));
+    const rest = GH.filter(r => !featured.has(r.name.toLowerCase()) && !hide.has(r.name.toLowerCase()) && !r.empty && !r.archived && (g.forks || !r.fork)).slice(0, Number(g.max) || 6);
+    $('cReposAll').href = `https://github.com/${ghUser()}?tab=repositories`;
+    $('cReposN').textContent = GH.filter(r => !r.fork && !r.empty).length + ' REPO';
+    $('cReposGrid').innerHTML = rest.map(r => {
+      const n = notes[r.name.toLowerCase()] || {}, home = safeUrl(n.demo || r.home), desc = L(n, 'desc') || r.desc || T2('Belum ada deskripsi.', 'No description yet.');
+      return `<a class="rpc" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">
+        <div class="rpn">⌥ ${esc(r.name)}${r.fork ? ' <small>fork</small>' : ''}</div><div class="rpd">${esc(desc)}</div>
+        <div class="prgh">${metaLine(r)}</div>${home ? `<span class="rph" data-href="${esc(home)}">↗ demo</span>` : ''}</a>`;
+    }).join('');
+    $('cReposRest').hidden = !rest.length;
+    box.hidden = false;
+  }
+  document.addEventListener('click', e => { const h = e.target.closest('.rph[data-href]'); if (h) { e.preventDefault(); e.stopPropagation(); window.open(h.dataset.href, '_blank', 'noopener'); } }, true);
 
   /* Delegated interactions (survive re-render) */
   function openCert(i) {
@@ -2179,6 +2265,7 @@ const CONTENT = (function () {
       setLang = function (l) { orig(l); render(); };
     }
     render();
+    ghLoad();
     if (isPreview) {
       const b = document.createElement('div');
       b.className = 'preview-banner';
@@ -2226,11 +2313,11 @@ const T = {
     "filter-all":"SEMUA (10)","filter-profesi":"PROFESI","filter-bank":"PERBANKAN","filter-lang":"BAHASA","filter-acad":"AKADEMIK","filter-train":"PELATIHAN",
     "cat-acad":"AKADEMIK","cat-prof":"PROFESI","cat-bank":"PERBANKAN","cat-lang":"BAHASA","cat-train":"PELATIHAN",
     "modal-title":"DETAIL SERTIFIKAT","modal-close":"✕ TUTUP","modal-verified":"✓ TERVERIFIKASI",
-    "sec-blog":"BLOG & ARTIKEL","sec-blog-sub":"BERBASIS MARKDOWN",
+    "sec-blog":"BLOG & ARTIKEL","sec-blog-sub":"CATATAN · OPINI · RANDOM",
     "blog-board":"PAPAN PENCARIAN — POSTINGAN TERBARU",
     "blog-empty-title":"PAPAN KOSONG","blog-empty-msg":"Postingan pertama segera hadir...",
     "blog-notify":"✉ BERITAHU SAYA",
-    "blog-info":"Blog dikelola via file <strong style=\"color:var(--A)\">Markdown</strong> di GitHub — 100% gratis, tanpa platform pihak ketiga.",
+    "blog-info":"Konten dikelola lewat panel admin & tersimpan di repo GitHub — tanpa database, tanpa biaya.",
     "sec-proj":"PROYEK","sec-proj-sub":"SEGERA HADIR",
     "proj1-name":"SPK Kelayakan Raskin","proj1-desc":"Sistem Pendukung Keputusan pengelompokan kelayakan penerima beras miskin dengan metode K-Means berbasis website. Tugas Akhir D3 Teknik Informatika.",
     "proj2-name":"Website Masjid Imam Syafi'i","proj2-desc":"Membangun & mengelola website dan media sosial Masjid Imam Syafi'i Banjarmasin.",
@@ -2297,11 +2384,11 @@ const T = {
     "filter-all":"ALL (12)","filter-profesi":"PROFESSION","filter-bank":"BANKING","filter-lang":"LANGUAGE","filter-acad":"ACADEMIC","filter-train":"TRAINING",
     "cat-acad":"ACADEMIC","cat-prof":"PROFESSION","cat-bank":"BANKING","cat-lang":"LANGUAGE","cat-train":"TRAINING",
     "modal-title":"CERTIFICATE DETAIL","modal-close":"✕ CLOSE","modal-verified":"✓ VERIFIED",
-    "sec-blog":"BLOG & ARTICLES","sec-blog-sub":"POWERED BY MARKDOWN",
+    "sec-blog":"BLOG & ARTICLES","sec-blog-sub":"NOTES · OPINION · RANDOM",
     "blog-board":"QUEST BOARD — LATEST POSTS",
     "blog-empty-title":"BOARD IS EMPTY","blog-empty-msg":"First post coming soon...",
     "blog-notify":"✉ NOTIFY ME",
-    "blog-info":"Blog managed via <strong style=\"color:var(--A)\">Markdown</strong> files on GitHub — 100% free, no third-party platforms.",
+    "blog-info":"Content is managed from an admin panel and stored in the GitHub repo — no database, no cost.",
     "sec-proj":"PROJECTS","sec-proj-sub":"MORE COMING SOON",
     "proj1-name":"SPK Raskin Eligibility","proj1-desc":"Decision Support System for classifying raskin recipient eligibility using K-Means clustering. Final Project for D3 IT.",
     "proj2-name":"Masjid Imam Syafi'i Website","proj2-desc":"Built & managed the website and social media of Masjid Imam Syafi'i Banjarmasin.",

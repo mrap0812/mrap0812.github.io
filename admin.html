@@ -298,7 +298,7 @@ const lock = {
   },
   forgot() {
     dialog('RESET PANEL?', `Tanpa password, data terenkripsi tidak bisa dibuka. Reset akan <b>menghapus password, token GitHub, dan draft</b> di perangkat ini.<br><br>Konten yang sudah dipublikasikan di GitHub <b>tidak</b> terpengaruh.`,
-      [['BATAL'], ['RESET', 'danger', () => { [K.auth, K.tok, K.draft, K.base, K.meta, K.fail].forEach(k => localStorage.removeItem(k)); lock.render(); lock.msg('Panel direset. Buat password baru.', 'ok'); }]]);
+      [['BATAL'], ['RESET', 'danger', () => { [K.auth, K.tok, K.draft, K.base, K.base + '_prev', K.meta, K.fail].forEach(k => localStorage.removeItem(k)); lock.render(); lock.msg('Panel direset. Buat password baru.', 'ok'); }]]);
   }
 };
 $('lockForm').addEventListener('submit', e => lock.submit(e));
@@ -343,8 +343,12 @@ const SECTIONS = [
     sum: x => [(x.emoji || '🏅') + ' ' + x.name, x.cat + ' · ' + x.year], blank: { emoji: '🏅', cat: 'pelatihan', name: '', title: '', issuer: '', issuer_short: '', year: String(new Date().getFullYear()), date: '', desc: '' } },
   { id: 'blog', grp: 'KARYA', icon: '✎', title: 'Blog', path: 'blog', search: 1, fields: [['title', 'Judul', 'text', { i18n: 1, req: 1 }], ['cat', 'Kategori', 'text', { ph: 'TECH / OPINI / GABUT' }], ['date', 'Tanggal', 'date'], ['readtime', 'Lama baca (menit)', 'number', { min: 1, max: 120 }], ['excerpt', 'Ringkasan (di kartu)', 'textarea', { i18n: 1, max: 300 }], ['body', 'Isi artikel', 'big', { i18n: 1, hint: 'baris kosong = paragraf baru' }], ['url', 'Link artikel eksternal (opsional)', 'url'], ['draft', 'Sembunyikan dari situs (draft)', 'check']],
     sum: x => [x.title, (x.draft ? '[DRAFT] ' : '') + (x.date || '')], blank: () => ({ title: '', cat: 'TECH', date: new Date().toISOString().slice(0, 10), readtime: 5, excerpt: '', body: '', url: '', draft: true }) },
-  { id: 'portfolio', grp: 'KARYA', icon: '◈', title: 'Proyek', path: 'portfolio', fields: [['icon', 'Ikon (emoji)', 'text', { ph: '🗃' }], ['status', 'Status', 'select', { opts: [['live', 'Live (tampilkan tombol kunjungi)'], ['private', 'Privat'], ['wip', 'Dalam pengerjaan']] }], ['title', 'Nama proyek', 'text', { i18n: 1, req: 1 }], ['stack', 'Stack (header kartu)', 'text', { ph: 'PHP · MYSQL' }], ['desc', 'Deskripsi', 'textarea', { i18n: 1 }], ['tags', 'Tag', 'text', { hint: 'pisahkan dengan koma' }], ['url', 'URL', 'url']],
-    sum: x => [(x.icon || '◆') + ' ' + x.title, x.status], blank: { icon: '◆', status: 'wip', title: '', stack: '', desc: '', tags: '', url: '' } },
+  { id: 'portfolio', grp: 'KARYA', icon: '◈', title: 'Proyek', path: 'portfolio', desc: 'Kartu proyek pilihan. Isi "Repo GitHub" agar kartu menampilkan bahasa, bintang, dan waktu update secara live.', fields: [['icon', 'Ikon (emoji)', 'text', { ph: '🗃' }], ['status', 'Status', 'select', { opts: [['live', 'Live (tampilkan tombol demo)'], ['private', 'Privat (sembunyikan demo)'], ['wip', 'Dalam pengerjaan']] }], ['title', 'Nama proyek', 'text', { i18n: 1, req: 1 }], ['stack', 'Stack (header kartu)', 'text', { ph: 'PHP · MYSQL' }], ['desc', 'Deskripsi', 'textarea', { i18n: 1 }], ['tags', 'Tag', 'text', { hint: 'pisahkan dengan koma' }], ['url', 'URL demo / situs', 'url'], ['repo', 'Repo GitHub', 'text', { hint: 'nama repo, mis. ta-poliban2022' }]],
+    sum: x => [(x.icon || '◆') + ' ' + x.title, (x.repo ? '⌥ ' : '') + x.status], blank: { icon: '◆', status: 'wip', title: '', stack: '', desc: '', tags: '', url: '', repo: '' } },
+  { id: 'gh', grp: 'KARYA', icon: '⌥', title: 'Repo GitHub', desc: 'Repo publik ditarik otomatis dari GitHub. Repo yang sudah jadi kartu proyek tidak ditampilkan ulang.', base: 'github',
+    obj: [['show', 'Tampilkan data & repo GitHub di situs', 'check'], ['user', 'Username GitHub', 'text', { req: 1 }], ['max', 'Maks. repo lainnya', 'number', { min: 0, max: 30 }], ['forks', 'Ikutkan repo fork', 'check'], ['hide', 'Sembunyikan repo', 'text', { hint: 'nama repo, pisahkan koma' }]],
+    sub: { path: 'github.notes', title: 'Deskripsi kustom per repo', fields: [['name', 'Nama repo', 'text', { req: 1 }], ['desc', 'Deskripsi', 'textarea', { i18n: 1 }], ['demo', 'URL demo (opsional)', 'url']], sum: x => ['⌥ ' + x.name, ''], blank: { name: '', desc: '', demo: '' } },
+    after: ghList },
   { id: 'github', grp: 'SISTEM', icon: '⇪', title: 'Publikasi (GitHub)' },
   { id: 'backup', grp: 'SISTEM', icon: '⛁', title: 'Backup & Restore' },
   { id: 'security', grp: 'SISTEM', icon: '⚿', title: 'Keamanan' }
@@ -367,7 +371,14 @@ async function boot() {
     const r = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
     if (r.ok) { const pub = await r.json(); if (!BASE || JSON.stringify(pub) !== JSON.stringify(BASE)) { BASE = pub; jset(K.base, BASE); } }
   } catch (e) { /* offline / file:// — use cached base */ }
+  // remote changed since this draft was based on it?
+  const prevBase = jget(K.base + '_prev');
   D = jget(K.draft) || (BASE ? clone(BASE) : null);
+  if (D && BASE && prevBase && JSON.stringify(prevBase) !== JSON.stringify(BASE)) {
+    if (JSON.stringify(D) === JSON.stringify(prevBase)) { D = clone(BASE); jset(K.draft, D); toast('Draft diperbarui ke versi live terbaru.', 'ok'); }
+    else setTimeout(() => dialog('VERSI LIVE BERUBAH', 'data.json di situs sudah berubah sejak draft ini dibuat (mis. diedit dari perangkat lain). Kalau draft ini dipublish, perubahan itu akan tertimpa.', [['PAKAI DRAFT SAYA'], ['AMBIL VERSI LIVE', 'pri', () => { D = clone(BASE); save(true); go(cur); toast('Draft diganti versi live.', 'ok'); }]]), 300);
+  }
+  if (BASE) jset(K.base + '_prev', BASE);
   if (!D) { D = { available: true, hero: { stats: [] }, about: {}, contact: {}, skills: [], langs: [], work: [], org: [], edu: [], certs: [], blog: [], portfolio: [] }; }
   if (!BASE) BASE = clone(D);
   buildNav(); go(location.hash.slice(1) || 'dash'); status();
@@ -409,6 +420,7 @@ function go(id) {
   $('main').innerHTML = `<div class="ph"><h1>${s.icon} ${esc(s.title).toUpperCase()}</h1>${s.desc ? `<p>${esc(s.desc)}</p>` : ''}</div>` + (v ? v() : viewSection(s));
   $('main').scrollTop = 0; scrollTo(0, 0);
   status();
+  if (s.after) s.after();
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -468,6 +480,7 @@ function viewSection(s) {
   let h = `<div class="card"><div class="grid2">${s.obj.map(f => field(s.base, f)).join('')}</div></div>`;
   if (s.obj2) h += `<div class="card"><h2>${esc(s.obj2.title)}</h2><div class="grid2">${s.obj2.fields.map(f => field(s.obj2.base, f)).join('')}</div></div>`;
   if (s.sub) { const sub = { ...s.sub, id: s.id + '_sub' }; h += `<div class="card"><h2>${esc(s.sub.title)}</h2>${listBlock(sub)}</div>`; }
+  if (s.after) h += '<div class="card"><h2>REPO PUBLIK SAAT INI</h2><div id="ghList" class="hint">memuat…</div></div>';
   return h;
 }
 const subSchema = path => { for (const s of SECTIONS) { if (s.path === path) return s; if (s.sub && s.sub.path === path) return { ...s.sub, id: s.id + '_sub' }; } };
@@ -620,13 +633,43 @@ async function doPublish() {
     let sha;
     try { sha = (await gh(`/repos/${R.owner}/${R.repo}/contents/${R.path}?ref=${encodeURIComponent(R.branch)}`)).sha; } catch (e) { if (e.status !== 404) throw e; }
     await gh(`/repos/${R.owner}/${R.repo}/contents/${R.path}`, { method: 'PUT', body: JSON.stringify({ message: msg, content: utf8b64(body), branch: R.branch, ...(sha ? { sha } : {}) }) });
-    BASE = clone(D); jset(K.base, BASE);
+    BASE = clone(D); jset(K.base, BASE); jset(K.base + '_prev', BASE);
     const m = jget(K.meta, {}); m.lastPublish = Date.now(); jset(K.meta, m);
     closeDlg(); status(); if (cur === 'dash') go('dash');
     toast('✓ Terpublikasi. Situs diperbarui ±1 menit lagi.', 'ok');
   } catch (e) {
     closeDlg(); dialog('GAGAL PUBLISH', esc(e.message) + '<br><br>Draft kamu tetap aman di perangkat ini.', [['TUTUP'], ['UNDUH data.json', '', () => ACT.export()]]);
   }
+}
+async function ghList() {
+  const box = $('ghList'); if (!box) return;
+  const g = D.github || {}, user = String(g.user || '').replace(/[^\w-]/g, '');
+  if (!user) { box.textContent = 'Isi username dulu.'; return; }
+  try {
+    const r = await fetch(`https://api.github.com/users/${user}/repos?per_page=100&sort=pushed`);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const list = await r.json();
+    const featured = new Set((D.portfolio || []).map(p => String(p.repo || '').toLowerCase()).filter(Boolean));
+    const hidden = () => new Set(String((D.github || {}).hide || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean));
+    const draw = () => {
+      const hd = hidden();
+      box.innerHTML = '<ul class="check">' + list.map(x => {
+        const n = x.name, k = n.toLowerCase();
+        const st = featured.has(k) ? '<span class="ok-t">kartu proyek</span>' : k === user.toLowerCase() + '.github.io' ? '<span class="hint">situs ini</span>' : x.size === 0 ? '<span class="warn-t">kosong (otomatis disembunyikan)</span>' : x.fork && !(D.github || {}).forks ? '<span class="hint">fork (disembunyikan)</span>' : hd.has(k) ? '<span class="err-t">disembunyikan</span>' : '<span class="ok-t">tampil di "repo lainnya"</span>';
+        const can = !featured.has(k) && k !== user.toLowerCase() + '.github.io' && x.size > 0;
+        return `<li><span class="s">⌥</span><span style="flex:1"><a href="${esc(x.html_url)}" target="_blank" rel="noopener">${esc(n)}</a> — ${st}${x.description ? '<br><span class="hint">' + esc(x.description) + '</span>' : ''}</span>${can ? `<button class="btn sm" data-ghtoggle="${esc(n)}">${hd.has(k) ? 'TAMPILKAN' : 'SEMBUNYIKAN'}</button>` : ''}</li>`;
+      }).join('') + '</ul>';
+    };
+    draw();
+    box.onclick = e => {
+      const b = e.target.closest('[data-ghtoggle]'); if (!b) return;
+      const hd = hidden(), k = b.dataset.ghtoggle.toLowerCase();
+      hd.has(k) ? hd.delete(k) : hd.add(k);
+      D.github = D.github || {}; D.github.hide = [...hd].join(', ');
+      const inp = document.querySelector('[data-p="github.hide"]'); if (inp) inp.value = D.github.hide;
+      save(); draw();
+    };
+  } catch (e) { box.innerHTML = '<span class="err-t">Gagal memuat repo: ' + esc(e.message) + '</span>'; }
 }
 function preview() { save(true); window.open('./?preview=1', '_blank', 'noopener'); }
 
@@ -744,7 +787,7 @@ const ACT = {
       const j = await gh(`/repos/${R.owner}/${R.repo}/contents/${R.path}?ref=${encodeURIComponent(R.branch)}`);
       const txt = dec.decode(Uint8Array.from(atob(j.content.replace(/\n/g, '')), c => c.charCodeAt(0)));
       const pub = JSON.parse(txt);
-      dialog('AMBIL VERSI GITHUB?', 'Draft akan diganti dengan isi data.json terbaru di GitHub.', [['BATAL'], ['GANTI DRAFT', 'pri', () => { BASE = pub; jset(K.base, BASE); D = clone(pub); save(true); go(cur); toast('Draft disinkronkan dengan GitHub.', 'ok'); }]]);
+      dialog('AMBIL VERSI GITHUB?', 'Draft akan diganti dengan isi data.json terbaru di GitHub.', [['BATAL'], ['GANTI DRAFT', 'pri', () => { BASE = pub; jset(K.base, BASE); jset(K.base + '_prev', BASE); D = clone(pub); save(true); go(cur); toast('Draft disinkronkan dengan GitHub.', 'ok'); }]]);
     } catch (e) { toast(e.message, 'err'); }
   },
   async chPass() {

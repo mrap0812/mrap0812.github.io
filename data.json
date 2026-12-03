@@ -325,7 +325,20 @@
    "desc": "Mengelola & mengupgrade website BPRS Barkah Gemadana. Sistem artikel, dokumentasi kegiatan, simulasi perhitungan deposito, layanan pengaduan, dll.",
    "tags": "",
    "url": "https://bprsbgd.com",
-   "title_en": "BPRS Barkah Gemadana's Website"
+   "title_en": "BPRS Barkah Gemadana's Website",
+   "repo": ""
+  },
+  {
+   "icon": "⚡",
+   "stack": "JAVASCRIPT · WEB",
+   "title": "Pantau PLN Banjarmasin",
+   "title_en": "Pantau PLN Banjarmasin",
+   "desc": "Situs warga untuk memantau jadwal pemadaman bergilir PLN di Banjarmasin (ULP Lambung Mangkurat & Ahmad Yani), lengkap dengan gim satir.",
+   "desc_en": "Community site tracking rolling power outages in Banjarmasin (PLN ULP Lambung Mangkurat & Ahmad Yani), with a satirical mini game.",
+   "tags": "JavaScript, Civic Tech, GitHub Pages",
+   "url": "https://mrap0812.github.io/pantau-pln-banjarmasin/",
+   "repo": "pantau-pln-banjarmasin",
+   "status": "live"
   },
   {
    "icon": "🗃",
@@ -335,24 +348,34 @@
    "desc": "Sistem Pendukung Keputusan pengelompokan kelayakan penerima beras miskin dengan metode K-Means berbasis website. Tugas Akhir D3 Teknik Informatika.",
    "desc_en": "Decision Support System for classifying raskin recipient eligibility using K-Means clustering. Final Project for D3 IT.",
    "tags": "PHP, MySQL, K-Means, Bootstrap",
-   "url": "",
-   "status": "private"
+   "url": "https://mrap0812.github.io/ta-poliban2022/",
+   "status": "live",
+   "repo": "ta-poliban2022"
   },
   {
    "icon": "🕌",
-   "stack": "CMS · WORDPRESS",
+   "stack": "PHP · CMS · WEB",
    "title": "Website Masjid Imam Syafi'i",
    "title_en": "Masjid Imam Syafi'i Website",
    "desc": "Membangun & mengelola website dan media sosial Masjid Imam Syafi'i Banjarmasin. Sistem artikel, dokumentasi kegiatan, dan pengelolaan konten digital.",
    "desc_en": "Built & managed the website and social media of Masjid Imam Syafi'i Banjarmasin.",
    "tags": "WordPress, CMS, Social Media",
-   "url": "https://github.com/mrap0812/mis-demo",
-   "status": "live"
+   "url": "https://mrap0812.github.io/mis-demo/",
+   "status": "live",
+   "repo": "mis-demo"
   }
  ],
  "contact": {
   "formspree": "https://formspree.io/f/mwkgwzkq",
   "wa": "6285654220922",
   "collab_card": true
+ },
+ "github": {
+  "user": "mrap0812",
+  "show": true,
+  "max": 6,
+  "forks": false,
+  "hide": "",
+  "notes": []
  }
 }
