@@ -143,7 +143,7 @@
  ],
  "org": [
   {
-   "period": "2017 – 2022",
+   "period": "2017 - 2022",
    "role": "SEKRETARIS",
    "role_en": "SECRETARY",
    "org": "Remaja Masjid Imam Syafi'i Banjarmasin",
@@ -158,8 +158,8 @@
    "inst": "Politeknik Negeri Banjarmasin",
    "deg": "D3 Teknik Informatika · 2019–2022",
    "deg_en": "D3 Information Technology · 2019–2022",
-   "meta": "IPK 3.63/4.00 — Predikat Dengan Pujian",
-   "meta_en": "GPA 3.63/4.00 — Graduated with Distinction"
+   "meta": "IPK 3.63/4.00 - Predikat Dengan Pujian",
+   "meta_en": "GPA 3.63/4.00 - Graduated with Distinction"
   },
   {
    "inst": "SMKN 4 Banjarmasin",
@@ -315,39 +315,18 @@
    "desc_en": ""
   }
  ],
- "blog": [
-  {
-   "title": "KENAPA IT SUPPORT DI BANK ITU BERBEDA?",
-   "cat": "TECH",
-   "date": "2025-05-15",
-   "readtime": 5,
-   "excerpt": "Pengalaman kerja sebagai IT Support di BPRS mengajarkan banyak hal: regulasi OJK, sistem core banking, virtual account, hingga perpajakan digital...",
-   "body": "Pengalaman kerja sebagai IT Support di BPRS mengajarkan banyak hal yang tidak ada di perkuliahan: regulasi OJK, sistem core banking, virtual account, hingga perpajakan digital. Beda level tantangannya.",
-   "url": "",
-   "draft": false
-  },
-  {
-   "title": "AI UNTUK PERBANKAN: PELUANG ATAU ANCAMAN?",
-   "cat": "OPINI",
-   "date": "2025-07-22",
-   "readtime": 7,
-   "excerpt": "Setelah workshop \"AI for Bankers\" oleh himbarsi, perspektif saya berubah tentang bagaimana AI akan mengubah industri perbankan syariah di Indonesia...",
-   "body": "Setelah mengikuti workshop AI for Bankers oleh himbarsi, perspektif saya berubah tentang bagaimana AI akan mengubah industri perbankan syariah di Indonesia. Tidak seseram yang dibayangkan.",
-   "url": "",
-   "draft": false
-  },
-  {
-   "title": "TIPS BELAJAR TYPING SAMPAI 74 WPM",
-   "cat": "GABUT",
-   "date": "2024-11-20",
-   "readtime": 4,
-   "excerpt": "Orang-orang bilang mau ngetik cepat harus latihan setiap hari. Tapi saya malah naikin WPM dengan cara yang agak berbeda dan mungkin terdengar gak masuk akal...",
-   "body": "Orang bilang harus latihan tiap hari. Saya malah naiknya justru dengan cara yang agak aneh dan mungkin terdengar kontra-intuitif. Tapi hasilnya nyata.",
-   "url": "",
-   "draft": false
-  }
- ],
+ "blog": [],
  "portfolio": [
+  {
+   "icon": "🏦",
+   "status": "live",
+   "title": "Website BPRS Barkah Gemadana",
+   "stack": "Laravel + Filament",
+   "desc": "Mengelola & mengupgrade website BPRS Barkah Gemadana. Sistem artikel, dokumentasi kegiatan, simulasi perhitungan deposito, layanan pengaduan, dll.",
+   "tags": "",
+   "url": "https://bprsbgd.com",
+   "title_en": "BPRS Barkah Gemadana's Website"
+  },
   {
    "icon": "🗃",
    "stack": "PHP · MYSQL · K-MEANS",
@@ -367,7 +346,7 @@
    "desc": "Membangun & mengelola website dan media sosial Masjid Imam Syafi'i Banjarmasin. Sistem artikel, dokumentasi kegiatan, dan pengelolaan konten digital.",
    "desc_en": "Built & managed the website and social media of Masjid Imam Syafi'i Banjarmasin.",
    "tags": "WordPress, CMS, Social Media",
-   "url": "",
+   "url": "https://github.com/mrap0812/mis-demo",
    "status": "live"
   }
  ],
