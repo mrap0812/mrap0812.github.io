@@ -150,7 +150,7 @@
    "org": "Remaja Masjid Imam Syafi'i Banjarmasin",
    "desc": "Perencanaan kegiatan, pembuatan proposal, memandu rapat. Pelaporan keuangan & output kegiatan pasca-acara, pengarsipan berkas penting.",
    "desc_en": "Event planning, proposal writing, leading meetings. Financial reporting & post-event output, filing important documents.",
-   "tags": "Secretariat, Admin, Finance",
+   "tags": "Secretariat, Admin",
    "active": false
   }
  ],
@@ -164,8 +164,8 @@
   },
   {
    "inst": "SMKN 4 Banjarmasin",
-   "deg": "Rekayasa Perangkat Lunak · 2016–2018",
-   "deg_en": "Software Engineering · 2016–2018",
+   "deg": "Rekayasa Perangkat Lunak (2016–2018)",
+   "deg_en": "Software Engineering (2016–2018)",
    "meta": "Nilai rata-rata: 83/100",
    "meta_en": "Average score: 83/100"
   }
