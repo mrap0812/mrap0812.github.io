@@ -13,3 +13,7 @@ for bid, html in blocks.items():
     if not n: sys.exit('no empty container #' + bid)
 open('v2/index.html', 'w', encoding='utf-8').write(page)
 print('built', len(page), 'bytes; prerendered:', ', '.join(blocks))
+for cmd in (['node', 'og.js'], ['node', 'minify.js', 'v2/index.html']):
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode: sys.exit(r.stderr)
+    print(r.stdout.strip() or ' '.join(cmd) + ' ok')
