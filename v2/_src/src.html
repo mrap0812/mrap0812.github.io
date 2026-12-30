@@ -20,7 +20,7 @@
 <link rel="preload" href="fonts/Bricolage-Grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Plus-Jakarta-Sans.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-(function(){var d=document.documentElement,t,l;try{t=localStorage.getItem('p2_night');l=localStorage.getItem('p2_lang')}catch(e){}if(t==='1')d.dataset.theme='dark';if(l)d.lang=l;})();
+(function(){var d=document.documentElement,t,l;d.classList.add('js');try{t=localStorage.getItem('p2_night');l=localStorage.getItem('p2_lang')}catch(e){}if(t==='1')d.dataset.theme='dark';if(l)d.lang=l;})();
 </script>
 <style>
 @font-face{font-family:'Bricolage';font-weight:600 800;font-display:swap;src:url(fonts/Bricolage-Grotesque.woff2) format('woff2')}
@@ -80,7 +80,7 @@ section.tod{padding:110px 0 100px;position:relative}
 .rail .now small{display:block;font:700 12px var(--fb)}.rail .now{margin-top:8px;font:800 20px var(--fd);font-variant-numeric:tabular-nums;padding-left:2px}
 .chip-clock{display:none}
 @media(max-width:1300px){.rail{display:none}
-  .chip-clock{display:flex;position:fixed;left:12px;bottom:12px;z-index:30;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border-radius:999px;border:1px solid rgba(0,0,0,.12);background:#FFFCF6;color:#1D2B2C;font-weight:700;font-size:14px;box-shadow:0 8px 24px -10px rgba(0,0,0,.4)}
+  .chip-clock{display:flex;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s;position:fixed;left:12px;bottom:12px;z-index:30;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border-radius:999px;border:1px solid rgba(0,0,0,.12);background:#FFFCF6;color:#1D2B2C;font-weight:700;font-size:14px;box-shadow:0 8px 24px -10px rgba(0,0,0,.4)}
   [data-theme="dark"] .chip-clock,.chip-clock.dark{background:#15302F;color:#F1E9DA;border-color:#2A4A4B}
   .chip-clock b{font:800 15px var(--fd);font-variant-numeric:tabular-nums}
   .sheet{position:fixed;left:12px;bottom:66px;z-index:31;display:none;flex-direction:column;min-width:230px;padding:8px;border-radius:16px;background:#FFFCF6;color:#1D2B2C;box-shadow:0 16px 40px -14px rgba(0,0,0,.5)}
@@ -88,13 +88,14 @@ section.tod{padding:110px 0 100px;position:relative}
   .sheet a{display:flex;justify-content:space-between;gap:18px;padding:12px 12px;border-radius:10px;text-decoration:none;font-weight:700}
   .sheet a span{color:#56676A;font-variant-numeric:tabular-nums}
   .sheet a:hover{background:#EFDFC9}}
+@media(max-width:1300px){.chip-clock.show{opacity:1;visibility:visible;transform:none}}
 @media(min-width:1301px){.sheet{display:none!important}}
 
 /* ═══ PAGI (hero) ═══ */
 #pagi{padding:120px 0 80px;min-height:100svh;display:grid;align-items:center}
 .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
 .hero-h{font-size:clamp(40px,min(5.4vw,8.4svh),78px);font-weight:800;margin:16px 0 20px}
-.hero-h em{font-style:normal;color:var(--acc);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--sun) 35%,transparent) 0)}
+.hero-h em{font-style:normal;color:var(--acc)}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border-top:1px solid var(--line)}
 .stat{padding:14px 12px 0 0}
@@ -118,28 +119,7 @@ section.tod{padding:110px 0 100px;position:relative}
 .twinkle{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
 .night{opacity:var(--stars)}.day{opacity:calc(1 - var(--stars))}.glow{opacity:var(--glow)}
 
-/* ═══ SIANG: build journal ═══ */
-.case-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
-.journal{list-style:none;margin-top:34px;border-left:2px solid var(--line)}
-.journal li{position:relative;padding:0 0 30px 28px}
-.journal li::before{content:'';position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:3px;background:var(--paper);border:2px solid var(--acc);transform:rotate(45deg)}
-.journal time{font-weight:800;font-size:13.5px;color:var(--accT);letter-spacing:.02em}
-.journal h3{font-size:21px;margin:4px 0 6px}
-.journal p{color:var(--ink2)}
-.journal .lesson{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--soft);font-size:15px}
-.journal .lesson b{color:var(--ink)}
-.peek{position:sticky;top:40px}
-.browser{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 30px 60px -36px rgba(29,43,44,.6)}
-.browser .bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mute)}
-.browser .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.browser .bar span{margin-left:6px;flex:1;background:var(--soft);border-radius:8px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.frame{position:relative;height:430px;overflow:hidden;background:var(--soft)}
-.frame iframe{width:200%;height:860px;border:0;transform:scale(.5);transform-origin:0 0;pointer-events:none}
-.frame .cover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute);font-size:14px}
-.peek-acts{display:flex;gap:18px;margin-top:16px;flex-wrap:wrap}
-.peek small{display:block;margin-top:10px;color:var(--mute);font-size:13px}
-
-/* ═══ SORE: project logbook ═══ */
+/* ═══ SIANG: project logbook ═══ */
 .log{margin-top:34px;border-top:2px solid var(--ink)}
 .row{display:grid;grid-template-columns:70px 1.1fr 1.4fr auto;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
 .row .no{font:800 15px var(--fd);color:var(--accT);font-variant-numeric:tabular-nums}
@@ -193,20 +173,70 @@ form .btn{background:var(--acc);border-color:var(--acc);color:#0D1C1F;justify-se
 footer.tod{padding:30px 0 80px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
+
+/* ═══ MOTION ═══ */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) calc(var(--d,0)*70ms),transform .8s cubic-bezier(.2,.7,.2,1) calc(var(--d,0)*70ms)}
+.js .rv.in{opacity:1;transform:none}
+.hero-h .w{display:inline-block}
+.js .hero-h .w{opacity:0;transform:translateY(.5em) rotate(3deg);animation:wordIn .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(120ms + var(--d)*65ms)}
+@keyframes wordIn{to{opacity:1;transform:none}}
+.hero-h em{background:linear-gradient(color-mix(in srgb,var(--sun) 35%,transparent),color-mix(in srgb,var(--sun) 35%,transparent)) 0 88%/100% 38% no-repeat}
+.js .hero-h em{background-size:0 38%;animation:wordIn .8s cubic-bezier(.2,.8,.2,1) forwards,mark .7s ease-out forwards;animation-delay:calc(120ms + var(--d)*65ms),1.2s}
+@keyframes mark{to{background-size:100% 38%}}
+.js #heroLead,.js .hero-ctas,.js #stats,.js .scene-art,.js .caption{opacity:0;animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) forwards}
+.js #heroLead{animation-delay:.7s}.js .hero-ctas{animation-delay:.85s}.js #stats{animation-delay:1s}.js .scene-art{animation-delay:.25s}.js .caption{animation-delay:1.3s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.par-city{transform:translateY(calc(var(--hp,0)*22px))}
+.par-sky{transform:translateY(calc(var(--hp,0)*-30px))}
+.birds{position:absolute;inset:0;pointer-events:none;z-index:1}
+.scene-art .bird{position:absolute;top:var(--t);left:-10%;width:22px;height:10px;animation:fly var(--s,14s) linear infinite;animation-delay:var(--dl,0s)}
+.bird path{animation:flap .45s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
+@keyframes fly{to{transform:translate(620%,-40px)}}
+@keyframes flap{to{transform:scaleY(.35)}}
+[data-theme="dark"] .birds{display:none}
+.sky{position:absolute;inset:0 0 auto;height:96px;pointer-events:none;overflow:hidden}
+.sky::after{content:'';position:absolute;left:0;right:0;bottom:22px;border-top:1px dashed color-mix(in srgb,var(--ink) 22%,transparent)}
+.orb{position:absolute;left:calc(4% + var(--sp,0)*88%);top:0;width:34px;height:34px;margin-left:-17px;border-radius:50%;
+  transform:translateY(calc(16px + (var(--sp,0) - .5)*(var(--sp,0) - .5)*170px));background:#F2B84B;box-shadow:0 0 0 8px rgba(242,184,75,.18),0 0 40px rgba(242,184,75,.55)}
+.senja .orb{background:#EE7A45;box-shadow:0 0 0 8px rgba(238,122,69,.2),0 0 50px rgba(238,122,69,.6);transform:translateY(calc(8px + var(--sp,0)*60px))}
+.malam .orb,[data-theme="dark"] .orb{background:#FFF3D6;box-shadow:0 0 0 7px rgba(255,243,214,.08),0 0 36px rgba(255,243,214,.35)}
+.malam .orb::after,[data-theme="dark"] .orb::after{content:'';position:absolute;inset:-3px -3px 6px 9px;border-radius:50%;background:var(--paper)}
+.row{position:relative;transition:background .25s}
+.row::before{content:'';position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--accT);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.row:hover::before,.row:focus-within::before{transform:scaleX(1)}
+.row:hover{background:color-mix(in srgb,var(--card) 55%,transparent)}
+.row .acts a{display:inline-block;transition:transform .2s}.row .acts a:hover{transform:translate(3px,-3px)}
+.tl{position:relative;padding-left:30px}
+.tl::before,.tl::after{content:'';position:absolute;left:6px;top:24px;bottom:24px;width:2px;background:var(--line)}
+.tl::after{background:var(--accT);transform-origin:top;transform:scaleY(var(--tp,0))}
+.ti{position:relative}
+.ti::before{content:'';position:absolute;left:-30px;top:23px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--line);z-index:1;transition:background .4s,border-color .4s,box-shadow .4s}
+.ti.lit::before{background:var(--accT);border-color:var(--accT);box-shadow:0 0 0 5px color-mix(in srgb,var(--accT) 25%,transparent)}
+.js .book.rv{opacity:0;transform:rotate(180deg) translateY(-160px)}
+.js .book.rv.in{opacity:1;transform:rotate(180deg);transition:transform .75s cubic-bezier(.3,1.5,.5,1) calc(var(--d)*45ms),opacity .3s calc(var(--d)*45ms)}
+.js .book.rv.in:hover,.js .book.rv.in:focus-visible{transform:rotate(180deg) translateY(10px);transition-delay:0s}
+.flies{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.flies i{position:absolute;left:var(--x);top:var(--y);width:5px;height:5px;border-radius:50%;background:#F7D774;box-shadow:0 0 10px 3px rgba(247,215,116,.55);animation:drift var(--s) ease-in-out infinite alternate,glowp 2.4s ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes drift{to{transform:translate(var(--dx),var(--dy))}}
+@keyframes glowp{50%{opacity:.25}}
+.lamp-glow{animation:flicker 4s infinite}
+@keyframes flicker{0%,100%{opacity:1}45%{opacity:.85}47%{opacity:.55}49%{opacity:.95}70%{opacity:.8}}
+.malam .wrap,.siang .wrap,.senja .wrap{position:relative}
+
+.settled .hero-h .w,.settled .hero-h em{animation:none;opacity:1;transform:none;background-size:100% 38%}
 /* ═══ RESPONSIVE ═══ */
 @media(max-width:960px){
-  .hero-grid,.case-grid,.exp-grid,.contact,.shelf-wrap{grid-template-columns:1fr}
+  .hero-grid,.exp-grid,.contact,.shelf-wrap{grid-template-columns:1fr}
   .scene-art{max-width:480px;aspect-ratio:4/3;width:100%}
-  .peek,.exp-side{position:static}
-  .frame{height:340px}.frame iframe{height:680px}
+  .exp-side{position:static}
   .row{grid-template-columns:44px 1fr;gap:6px 14px}
   .row p,.row .acts{grid-column:2}
   .ti{grid-template-columns:1fr;gap:4px}
   .reader{max-width:200px}
 }
 @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.hero-h{font-size:clamp(36px,10.5vw,50px)}section.tod{padding:90px 0 80px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.sunrise{transform:none}}
-@media print{.rail,.chip-clock,.sheet,.scene-art,.peek,form,.reader,.top .ctl{display:none!important}.tod{background:#fff!important;color:#111!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.sunrise,.par-city,.par-sky{transform:none}.js .rv,.js .book.rv,.js .hero-h .w,.js #heroLead,.js .hero-ctas,.js #stats,.js .scene-art,.js .caption{opacity:1!important;transform:none!important}.js .hero-h em{background-size:100% 38%}.birds,.flies{display:none}}
+@media print{.rail,.chip-clock,.sheet,.scene-art,.sky,.flies,form,.reader,.top .ctl{display:none!important}.tod{background:#fff!important;color:#111!important}}
 </style>
 </head>
 <body>
@@ -257,14 +287,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <nav class="rail" id="rail" aria-label="Jam halaman">
   <a href="#pagi"><span>05.30</span> <em data-i="tPagi">Pagi</em></a>
   <a href="#siang"><span>11.00</span> <em data-i="tSiang">Siang</em></a>
-  <a href="#sore"><span>15.30</span> <em data-i="tSore">Sore</em></a>
-  <a href="#senja"><span>18.00</span> <em data-i="tSenja">Senja</em></a>
+  <a href="#senja"><span>17.30</span> <em data-i="tSenja">Senja</em></a>
   <a href="#malam"><span>21.00</span> <em data-i="tMalam">Malam</em></a>
   <div class="now" aria-hidden="true"><span id="now">05.30</span><small id="nowR">Pagi</small></div>
 </nav>
 <button class="chip-clock" type="button" id="clockBtn" aria-expanded="false" aria-controls="sheet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b id="nowM">05.30</b><span id="nowL" data-i="tPagi">Pagi</span></button>
 <nav class="sheet" id="sheet" aria-label="Jam halaman">
-  <a href="#pagi"><b data-i="tPagi">Pagi</b><span>05.30</span></a><a href="#siang"><b data-i="tSiang">Siang</b><span>11.00</span></a><a href="#sore"><b data-i="tSore">Sore</b><span>15.30</span></a><a href="#senja"><b data-i="tSenja">Senja</b><span>18.00</span></a><a href="#malam"><b data-i="tMalam">Malam</b><span>21.00</span></a>
+  <a href="#pagi"><b data-i="tPagi">Pagi</b><span>05.30</span></a><a href="#siang"><b data-i="tSiang">Siang</b><span>11.00</span></a><a href="#senja"><b data-i="tSenja">Senja</b><span>17.30</span></a><a href="#malam"><b data-i="tMalam">Malam</b><span>21.00</span></a>
 </nav>
 
 <main id="main">
@@ -276,20 +305,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h1 class="hero-h" id="heroH"></h1>
       <p class="lead" id="heroLead"></p>
       <div class="hero-ctas">
-        <a class="btn pri" href="#siang" data-i="cta1">Baca catatan proyek</a>
+        <a class="btn pri" href="#siang" data-i="cta1">Lihat proyek</a>
         <a class="btn" href="#kontak" data-i="cta2">Kirim kabar</a>
       </div>
       <div class="stats" id="stats"></div>
     </div>
     <figure>
-      <div class="scene-art" aria-hidden="true"><svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">
+      <div class="scene-art" aria-hidden="true"><div class="birds" aria-hidden="true"><svg class="bird" style="--t:14%;--s:16s;--dl:0s" viewBox="0 0 22 10"><path d="M1 8q5-7 10 0q5-7 10 0" fill="none" stroke="#1D2B2C" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="bird" style="--t:20%;--s:19s;--dl:-6s" viewBox="0 0 22 10"><path d="M1 8q5-7 10 0q5-7 10 0" fill="none" stroke="#1D2B2C" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="bird" style="--t:10%;--s:22s;--dl:-13s" viewBox="0 0 22 10"><path d="M1 8q5-7 10 0q5-7 10 0" fill="none" stroke="#1D2B2C" stroke-width="1.8" stroke-linecap="round"/></svg></div><svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">
           <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs>
           <rect width="600" height="600" fill="url(#sky)"/>
-          <g class="night"><circle class="twinkle" cx="80" cy="70" r="2" fill="#FFF3D6"/><circle cx="160" cy="120" r="1.6" fill="#FFF3D6"/><circle class="twinkle" cx="250" cy="60" r="2.2" fill="#FFF3D6" style="animation-delay:1s"/><circle cx="340" cy="110" r="1.5" fill="#FFF3D6"/><circle class="twinkle" cx="530" cy="150" r="2" fill="#FFF3D6" style="animation-delay:2s"/><circle cx="430" cy="40" r="1.8" fill="#FFF3D6"/></g>
+          <g class="night par-sky"><circle class="twinkle" cx="80" cy="70" r="2" fill="#FFF3D6"/><circle cx="160" cy="120" r="1.6" fill="#FFF3D6"/><circle class="twinkle" cx="250" cy="60" r="2.2" fill="#FFF3D6" style="animation-delay:1s"/><circle cx="340" cy="110" r="1.5" fill="#FFF3D6"/><circle class="twinkle" cx="530" cy="150" r="2" fill="#FFF3D6" style="animation-delay:2s"/><circle cx="430" cy="40" r="1.8" fill="#FFF3D6"/></g>
           <circle class="day sunrise" cx="470" cy="150" r="46" fill="#F6B37A"/>
           <g class="night"><circle cx="470" cy="110" r="40" fill="#FFF3D6"/><circle cx="486" cy="100" r="36" fill="var(--sky1)"/></g>
           <!-- Banjarmasin skyline: dome + minaret, bubungan tinggi roofs, tower -->
-          <g fill="var(--city)">
+          <g fill="var(--city)" class="par-city">
             <rect x="20" y="300" width="70" height="80"/><path d="M20 300 L55 250 L90 300z"/>
             <rect x="100" y="270" width="16" height="110"/><path d="M98 270 L108 236 L118 270z"/>
             <path d="M128 330a42 42 0 0 1 84 0z"/><rect x="128" y="330" width="84" height="50"/><rect x="168" y="270" width="4" height="22"/>
@@ -335,44 +364,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </section>
 
 <!-- 11.00 SIANG -->
-<section class="tod siang" id="siang" data-h="11" aria-labelledby="siangH">
-  <div class="wrap case-grid">
-    <div>
-      <p class="hour"><b>11.00</b><span data-i="hSiang">Siang · catatan pembangunan</span></p>
-      <h2 class="sec-h" id="siangH">Pantau PLN Banjarmasin</h2>
-      <p class="lead" data-i="caseLead">Situs warga untuk mengecek jadwal pemadaman bergilir di wilayah ULP Lambung Mangkurat dan Ahmad Yani. Saya membangunnya sebagai pelanggan yang ikut terdampak.</p>
-      <ol class="journal" id="journal"></ol>
-    </div>
-    <div class="peek" role="group" aria-label="Pratinjau situs">
-      <div class="browser">
-        <div class="bar"><i></i><i></i><i></i><span>mrap0812.github.io/pantau-pln-banjarmasin</span></div>
-        <div class="frame" id="frame"><div class="cover" data-i="peekLoading">Memuat pratinjau…</div></div>
-      </div>
-      <div class="peek-acts">
-        <a class="link" href="https://mrap0812.github.io/pantau-pln-banjarmasin/" target="_blank" rel="noopener" data-i="peekOpen">Buka situsnya ↗</a>
-        <a class="link" href="https://github.com/mrap0812/pantau-pln-banjarmasin" target="_blank" rel="noopener" data-i="peekCode">Kode di GitHub ↗</a>
-      </div>
-      <small data-i="peekNote">Pratinjau ini situs aslinya, bukan tangkapan layar.</small>
-    </div>
-  </div>
-</section>
-
-<!-- 15.30 SORE -->
-<section class="tod sore" id="sore" data-h="15.5" aria-labelledby="soreH">
+<section class="tod siang" id="siang" data-h="11" aria-labelledby="soreH">
+  <div class="sky" aria-hidden="true"><i class="orb"></i></div>
   <div class="wrap">
-    <p class="hour"><b>15.30</b><span data-i="hSore">Sore · buku log</span></p>
-    <h2 class="sec-h" id="soreH" data-i="soreH">Yang lain sempat saya kerjakan</h2>
+    <p class="hour rv"><b>11.00</b><span data-i="hSiang">Siang · buku log</span></p>
+    <h2 class="sec-h rv" id="soreH" data-i="soreH">Yang lain sempat saya kerjakan</h2>
     <div class="log" id="log"></div>
   </div>
 </section>
 
 <!-- 18.00 SENJA -->
-<section class="tod senja" id="senja" data-h="18" aria-labelledby="senjaH">
+<section class="tod senja" id="senja" data-h="17.5" aria-labelledby="senjaH">
+  <div class="sky" aria-hidden="true"><i class="orb"></i></div>
   <div class="wrap exp-grid">
     <div class="exp-side">
-      <p class="hour"><b>18.00</b><span data-i="hSenja">Senja · perjalanan</span></p>
-      <h2 class="sec-h" id="senjaH" data-i="senjaH">Dari mana saya datang</h2>
-      <div class="skills" id="skills"></div>
+      <p class="hour rv"><b>17.30</b><span data-i="hSenja">Senja · perjalanan</span></p>
+      <h2 class="sec-h rv" id="senjaH" data-i="senjaH">Dari mana saya datang</h2>
+      <div class="skills rv" id="skills"></div>
     </div>
     <div class="tl" id="tlItems"></div>
   </div>
@@ -380,10 +388,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <!-- 21.00 MALAM -->
 <section class="tod malam" id="malam" data-h="21" aria-labelledby="malamH">
+  <div class="sky" aria-hidden="true"><i class="orb"></i></div>
+  <div class="flies" aria-hidden="true"><i style="--x:44%;--y:27%;--s:9s;--dl:-0s;--dx:-51px;--dy:18px"></i><i style="--x:15%;--y:54%;--s:10s;--dl:-0s;--dx:56px;--dy:14px"></i><i style="--x:30%;--y:12%;--s:6s;--dl:-6s;--dx:-7px;--dy:-42px"></i><i style="--x:33%;--y:19%;--s:10s;--dl:-6s;--dx:-53px;--dy:22px"></i><i style="--x:18%;--y:36%;--s:11s;--dl:-9s;--dx:-53px;--dy:23px"></i><i style="--x:77%;--y:58%;--s:6s;--dl:-3s;--dx:-55px;--dy:21px"></i><i style="--x:20%;--y:45%;--s:9s;--dl:-2s;--dx:9px;--dy:-35px"></i><i style="--x:76%;--y:47%;--s:10s;--dl:-2s;--dx:-47px;--dy:24px"></i><i style="--x:76%;--y:89%;--s:7s;--dl:-5s;--dx:-48px;--dy:20px"></i><i style="--x:94%;--y:16%;--s:10s;--dl:-0s;--dx:19px;--dy:-24px"></i><i style="--x:66%;--y:76%;--s:9s;--dl:-5s;--dx:-1px;--dy:24px"></i><i style="--x:61%;--y:54%;--s:8s;--dl:-3s;--dx:41px;--dy:-27px"></i><i style="--x:92%;--y:39%;--s:6s;--dl:-9s;--dx:-22px;--dy:17px"></i><i style="--x:66%;--y:51%;--s:11s;--dl:-7s;--dx:-24px;--dy:27px"></i></div>
   <div class="wrap">
-    <p class="hour"><b>21.00</b><span data-i="hMalam">Malam · jam belajar</span></p>
-    <h2 class="sec-h" id="malamH" data-i="malamH">Burung hantunya baru bangun</h2>
-    <p class="lead" data-i="malamLead">Malam adalah jam belajar. Ini rak sertifikat saya. Ambil satu buku untuk melihat detailnya.</p>
+    <p class="hour rv"><b>21.00</b><span data-i="hMalam">Malam · jam belajar</span></p>
+    <h2 class="sec-h rv" id="malamH" data-i="malamH">Burung hantunya baru bangun</h2>
+    <p class="lead rv" data-i="malamLead">Malam adalah jam belajar. Ini rak sertifikat saya. Ambil satu buku untuk melihat detailnya.</p>
     <div class="shelf-wrap">
       <div class="shelf" id="shelf"></div>
       <div class="reader" aria-hidden="true"><div class="lamp-glow"></div>
@@ -395,13 +405,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
     <div class="contact" id="kontak">
       <div>
-        <p class="hour"><b>23.00</b><span data-i="hKontak">Sebelum tidur · kirim kabar</span></p>
-        <h2 class="sec-h" data-i="conH">Ada pekerjaan yang terus diulang dengan tangan?</h2>
-        <p class="lead" data-i="conLead">Ceritakan alurnya: dari mana datanya, siapa yang mengerjakan, dan bagian mana yang paling sering salah. Saya baca semua pesan dan membalas lewat email.</p>
+        <p class="hour rv"><b>23.00</b><span data-i="hKontak">Sebelum tidur · kirim kabar</span></p>
+        <h2 class="sec-h rv" data-i="conH">Ada pekerjaan yang terus diulang dengan tangan?</h2>
+        <p class="lead rv" data-i="conLead">Ceritakan alurnya: dari mana datanya, siapa yang mengerjakan, dan bagian mana yang paling sering salah. Saya baca semua pesan dan membalas lewat email.</p>
         <p class="avail" id="avail"></p>
         <div class="clinks" id="clinks"></div>
       </div>
-      <form id="cform" novalidate>
+      <form id="cform" class="rv" novalidate>
         <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label><span data-i="fName">Nama</span><input name="name" required maxlength="80" autocomplete="name"></label>
         <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
@@ -422,17 +432,8 @@ const T = {
   id: { skip:'Lewati ke konten', night:'Malam terus', tPagi:'Pagi', tSiang:'Siang', tSore:'Sore', tSenja:'Senja', tMalam:'Malam',
     hPagi:'Pagi di tepi Martapura', headline:'Saya memburu pekerjaan *berulang*, lalu menyerahkannya ke *komputer*.',
     lead:'Saya Putra, IT Support di sebuah bank syariah di Banjarmasin. Siang hari saya merawat server, jaringan, dan perangkat kantor. Di sela itu saya mencari tugas yang dikerjakan manual tiap bulan, lalu membuat alat supaya tugas itu jalan sendiri.',
-    cta1:'Baca catatan proyek', cta2:'Kirim kabar', caption:'Si burung hantu baru pulang jaga malam.',
-    hSiang:'Siang · catatan pembangunan', caseLead:'Situs warga untuk mengecek jadwal pemadaman bergilir di wilayah ULP Lambung Mangkurat dan Ahmad Yani. Saya membangunnya sebagai pelanggan yang ikut terdampak.',
-    journal:[
-      ['Nov 2026','Satu halaman, satu pertanyaan','Hari ini wilayah saya kena giliran atau tidak? Versi pertama menjawab itu untuk ULP Lambung Mangkurat: jadwal, statistik, dan pola pemadaman.',''],
-      ['15 Nov 2026','Ahmad Yani ikut masuk','Data ULP Ahmad Yani tersedia mulai 15 November, jadi cakupannya diperluas.',''],
-      ['Nov 2026','Data netral, satir di gim','Halaman data saya tulis netral dan faktual. Kekesalan saya salurkan ke sebuah gim kecil, terpisah dari data.','Orang lebih percaya angka yang tidak sedang marah.'],
-      ['Des 2026','Lepas dari laptop saya','Pengecekan jadwal pindah ke GitHub Actions, dan bukti sumbernya diarsipkan otomatis. Situs tetap diperbarui walau laptop saya mati.','Kalau sebuah alat bergantung pada satu orang, alat itu belum selesai.'],
-      ['Des 2026','Memangkas fitur','Fitur banjir, kebakaran, dan kualitas udara saya hapus. Situs kembali fokus ke satu hal: pemadaman listrik.','Menghapus fitur lebih sulit daripada menambahnya, dan biasanya lebih berguna.']
-    ], lessonL:'Yang saya pelajari:',
-    peekLoading:'Memuat pratinjau…', peekOpen:'Buka situsnya ↗', peekCode:'Kode di GitHub ↗', peekNote:'Pratinjau ini situs aslinya, bukan tangkapan layar.',
-    hSore:'Sore · buku log', soreH:'Yang lain sempat saya kerjakan', visit:'Kunjungi ↗', code:'Kode ↗', priv:'Kode tidak publik',
+    cta1:'Lihat proyek', cta2:'Kirim kabar', caption:'Si burung hantu baru pulang jaga malam.',
+    hSiang:'Siang · buku log', soreH:'Yang lain sempat saya kerjakan', visit:'Kunjungi ↗', code:'Kode ↗', priv:'Kode tidak publik',
     hSenja:'Senja · perjalanan', senjaH:'Dari mana saya datang',
     hMalam:'Malam · jam belajar', malamH:'Burung hantunya baru bangun', malamLead:'Malam adalah jam belajar. Ini rak sertifikat saya. Ambil satu buku untuk melihat detailnya.', close:'Tutup', issued:'terbit',
     hKontak:'Sebelum tidur · kirim kabar', conH:'Ada pekerjaan yang terus diulang dengan tangan?', conLead:'Ceritakan alurnya: dari mana datanya, siapa yang mengerjakan, dan bagian mana yang paling sering salah. Saya baca semua pesan dan membalas lewat email.',
@@ -441,17 +442,8 @@ const T = {
   en: { skip:'Skip to content', night:'Always night', tPagi:'Morning', tSiang:'Midday', tSore:'Afternoon', tSenja:'Dusk', tMalam:'Night',
     hPagi:'Morning on the Martapura river', headline:'I hunt down *repetitive* work and hand it to a *computer*.',
     lead:"I'm Putra, IT Support at an Islamic bank in Banjarmasin. By day I look after servers, the network and office devices. In between, I look for tasks people do by hand every month and build tools so those tasks run on their own.",
-    cta1:'Read the project notes', cta2:'Drop me a line', caption:'The owl just got home from the night shift.',
-    hSiang:'Midday · build notes', caseLead:"A community site to check rolling blackout schedules for the Lambung Mangkurat and Ahmad Yani service areas. I built it as one of the customers affected.",
-    journal:[
-      ['Nov 2026','One page, one question',"Is my area on today's schedule or not? The first version answered that for the Lambung Mangkurat unit: schedules, statistics and blackout patterns.",''],
-      ['15 Nov 2026','Ahmad Yani joins','Data for the Ahmad Yani unit became available from 15 November, so the coverage grew.',''],
-      ['Nov 2026','Neutral data, satire in a game','The data pages are neutral and factual. My frustration went into a small game, kept apart from the data.','People trust numbers that are not angry.'],
-      ['Dec 2026','Off my laptop','Schedule checks moved to GitHub Actions, and their sources are archived automatically. The site keeps updating with my laptop off.','If a tool depends on one person, it is not finished.'],
-      ['Dec 2026','Cutting features','I removed the flood, fire and air-quality features. The site is back to one thing: power cuts.','Removing a feature is harder than adding one, and usually more useful.']
-    ], lessonL:'What I learned:',
-    peekLoading:'Loading preview…', peekOpen:'Open the site ↗', peekCode:'Code on GitHub ↗', peekNote:'This preview is the live site, not a screenshot.',
-    hSore:'Afternoon · logbook', soreH:'Other things I have worked on', visit:'Visit ↗', code:'Code ↗', priv:'Code not public',
+    cta1:'See the projects', cta2:'Drop me a line', caption:'The owl just got home from the night shift.',
+    hSiang:'Midday · logbook', soreH:'Other things I have worked on', visit:'Visit ↗', code:'Code ↗', priv:'Code not public',
     hSenja:'Dusk · the road so far', senjaH:'Where I come from',
     hMalam:'Night · study hours', malamH:'Now the owl wakes up', malamLead:'Night is for studying. This is my shelf of certificates. Pick a book to see the details.', close:'Close', issued:'issued',
     hKontak:'Before bed · drop me a line', conH:'Got a task you keep doing by hand?', conLead:"Tell me how it flows: where the data comes from, who does it, and which part goes wrong most often. I read every message and reply by email.",
@@ -470,36 +462,55 @@ function renderStatic() {
   document.documentElement.lang = LANG;
   $$('[data-i]').forEach(el => { const v = t[el.dataset.i]; if (typeof v === 'string') el.textContent = v; });
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === LANG));
-  $('#heroH').innerHTML = esc(t.headline).replace(/\*(.+?)\*/g, '<em>$1</em>');
+  $('#heroH').innerHTML = t.headline.split(' ').map((w, i) => { const m = w.match(/^\*(.+?)\*(.*)$/); return m ? `<em class="w" style="--d:${i}">${esc(m[1])}</em>${esc(m[2])} ` : `<span class="w" style="--d:${i}">${esc(w)}</span> `; }).join('');
   $('#heroLead').textContent = t.lead;
-  $('#journal').innerHTML = t.journal.map(([d, h, p, l]) => `<li><time>${esc(d)}</time><h3>${esc(h)}</h3><p>${esc(p)}</p>${l ? `<p class="lesson"><b>${t.lessonL}</b> ${esc(l)}</p>` : ''}</li>`).join('');
   $('#nightBtn').setAttribute('aria-pressed', document.documentElement.dataset.theme === 'dark');
 }
 function renderData() {
   if (!DATA) return;
   const t = T[LANG], D = DATA;
-  $('#stats').innerHTML = ((D.hero && D.hero.stats) || []).map(s => `<div class="stat"><b>${esc(s.v)}</b><span>${esc(title(L(s, 'l')))}</span></div>`).join('');
+  $('#stats').innerHTML = ((D.hero && D.hero.stats) || []).map(s => `<div class="stat"><b data-n="${esc(s.v)}">${esc(s.v)}</b><span>${esc(title(L(s, 'l')))}</span></div>`).join('');
   $('#log').innerHTML = (D.portfolio || []).map((p, i) => {
     const u = safeUrl(p.url), isGh = /github\.com/.test(u), repo = p.repo ? 'https://github.com/mrap0812/' + p.repo : (isGh ? u : ''), live = !isGh && u && p.status !== 'private' ? u : '';
     const acts = [live && `<a class="link" href="${esc(live)}" target="_blank" rel="noopener">${t.visit}</a>`, repo && `<a class="link" href="${esc(repo)}" target="_blank" rel="noopener">${t.code}</a>`, !live && !repo && `<span class="muted">${t.priv}</span>`].filter(Boolean).join('');
-    return `<article class="row"><span class="no">${String(i + 1).padStart(2, '0')}</span><div><h3>${esc(L(p, 'title'))}</h3><span class="stack">${esc(p.stack || '')}</span></div><p>${esc(L(p, 'desc'))}</p><div class="acts">${acts}</div></article>`;
+    return `<article class="row rv" style="--d:${i % 4}"><span class="no">${String(i + 1).padStart(2, '0')}</span><div><h3>${esc(L(p, 'title'))}</h3><span class="stack">${esc(p.stack || '')}</span></div><p>${esc(L(p, 'desc'))}</p><div class="acts">${acts}</div></article>`;
   }).join('');
   const items = (D.work || []).map(w => [L(w, 'period'), title(L(w, 'role')), w.org, L(w, 'desc')])
     .concat((D.edu || []).map(e => [(String(L(e, 'deg')).match(/\d{4}\s*[–-]\s*\d{4}/) || [''])[0], e.inst, '', L(e, 'deg').replace(/\s*[·(]\s*\d{4}.*$/, '') + '. ' + L(e, 'meta')]));
-  $('#tlItems').innerHTML = items.map(([w, r, o, d]) => `<div class="ti"><div class="when">${esc(title(w))}</div><div><h3>${esc(r)}${o ? ` <span>· ${esc(o)}</span>` : ''}</h3><p>${esc(d)}</p></div></div>`).join('');
+  $('#tlItems').innerHTML = items.map(([w, r, o, d], i) => `<div class="ti rv" style="--d:${i % 3}"><div class="when">${esc(title(w))}</div><div><h3>${esc(r)}${o ? ` <span>· ${esc(o)}</span>` : ''}</h3><p>${esc(d)}</p></div></div>`).join('');
   $('#skills').innerHTML = (D.skills || []).map(k => `<span>${esc(L(k, 'name'))}</span>`).concat((D.langs || []).filter(l => !/indonesia/i.test(l.name)).map(l => `<span>${esc(L(l, 'name'))} · ${esc(l.label)}</span>`)).join('');
   const COL = ['#0F5E63', '#A9471B', '#1F6B67', '#7A3414', '#3F6E4B', '#3B4C4D', '#80521C', '#1F5F78'];
-  $('#shelf').innerHTML = (D.certs || []).map((c, i) => `<button class="book" type="button" data-b="${i}" style="--c:${COL[i % COL.length]};--h:${170 + ((i * 37) % 70)}px;--w:${42 + ((i * 13) % 14)}px" aria-label="${esc(L(c, 'name'))}">${esc(L(c, 'name'))}</button>`).join('');
+  $('#shelf').innerHTML = (D.certs || []).map((c, i) => `<button class="book rv" type="button" data-b="${i}" style="--d:${i};--c:${COL[i % COL.length]};--h:${170 + ((i * 37) % 70)}px;--w:${42 + ((i * 13) % 14)}px" aria-label="${esc(L(c, 'name'))}">${esc(L(c, 'name'))}</button>`).join('');
   const a = D.about || {}, c = D.contact || {}, wa = String(c.wa || '').replace(/\D/g, ''), h = D.hero || {}, av = D.available !== false;
   $('#avail').className = 'avail' + (av ? '' : ' off');
   $('#avail').innerHTML = `<i></i>${esc(title(av ? L(h, 'status') : L(h, 'status_off')))}`;
   $('#clinks').innerHTML = [a.email && `<a href="mailto:${esc(a.email)}">${esc(a.email)}</a>`, wa && `<a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`, safeUrl(a.github) && `<a href="${esc(a.github)}" target="_blank" rel="noopener">GitHub</a>`, safeUrl(a.linkedin) && `<a href="${esc(a.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`].filter(Boolean).join('');
 }
-function render() { renderStatic(); renderData(); clock(); }
+
+/* ═══ MOTION ENGINE ═══ */
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let io = null;
+function reveal() {
+  const els = $$('.rv:not(.in)');
+  if (RM || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  if (!io) io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  els.forEach(e => io.observe(e));
+}
+function countUp() {
+  if (RM) return;
+  $$('#stats b[data-n]').forEach((b, k) => {
+    const raw = b.dataset.n, m = raw.match(/^(\d+(?:\.\d+)?)(.*)$/); if (!m) return;
+    const end = +m[1], dec = (m[1].split('.')[1] || '').length, t0 = performance.now() + 1000 + k * 120, dur = 1100;
+    b.textContent = (0).toFixed(dec) + m[2];
+    const step = now => { const f = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - f, 3); b.textContent = (end * e).toFixed(dec) + m[2]; if (f < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+function render() { renderStatic(); renderData(); clock(); reveal(); }
 
 /* ═══ CLOCK: page progress → time of day ═══ */
 const secs = () => $$('main section.tod');
-let ticking = false;
+let ticking = false; const SEC = ['tPagi', 'tSiang', 'tSenja', 'tMalam'];
 const fmt = h => { const H = Math.floor(h), M = Math.floor((h - H) * 60 / 15) * 15; return String(H).padStart(2, '0') + '.' + String(M).padStart(2, '0'); };
 function clock() {
   ticking = false;
@@ -508,11 +519,14 @@ function clock() {
   const cur = S[i], next = S[i + 1], f = Math.min(1, Math.max(0, (mid - r[i].top) / r[i].height));
   const h0 = +cur.dataset.h, h1 = next ? +next.dataset.h : 23.5, hour = h0 + (h1 - h0) * f;
   const txt = fmt(hour), dark = cur.classList.contains('senja') || cur.classList.contains('malam') || document.documentElement.dataset.theme === 'dark';
-  $('#now').textContent = txt; $('#nowM').textContent = txt; $('#nowR').textContent = T[LANG][['tPagi', 'tSiang', 'tSore', 'tSenja', 'tMalam'][i]];
-  $('#nowL').textContent = T[LANG][['tPagi', 'tSiang', 'tSore', 'tSenja', 'tMalam'][i]];
+  $('#now').textContent = txt; $('#nowM').textContent = txt; $('#nowR').textContent = T[LANG][SEC[i]];
+  $('#nowL').textContent = T[LANG][SEC[i]];
   $$('#rail a').forEach((a, k) => a.classList.toggle('on', k === i));
   const rail = $('#rail'); rail.style.color = dark ? '#F1E9DA' : '#1D2B2C'; rail.style.setProperty('--railbg', dark ? '#0D1C1F' : '#F6EBDD');
-  $('#clockBtn').classList.toggle('dark', dark);
+  $('#clockBtn').classList.toggle('dark', dark); $('#clockBtn').classList.toggle('show', scrollY > innerHeight * .55 || document.activeElement === $('#clockBtn'));
+  S.forEach((sec, k) => { const p = Math.min(1, Math.max(0, (innerHeight - r[k].top) / (innerHeight + r[k].height))); sec.style.setProperty('--sp', p.toFixed(3)); });
+  const tl = $('#tlItems'); if (tl) { const tr = tl.getBoundingClientRect(), tp = Math.min(1, Math.max(0, (innerHeight * .6 - tr.top) / tr.height)); tl.style.setProperty('--tp', tp.toFixed(3));
+    $$('#tlItems .ti').forEach(el => el.classList.toggle('lit', el.getBoundingClientRect().top + 30 < innerHeight * .6)); }
   const hero = $('#pagi'); document.documentElement.style.setProperty('--hp', Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * .7))).toFixed(3));
   document.querySelector('meta[name=theme-color]').content = dark ? '#0D1C1F' : getComputedStyle(cur).backgroundColor;
 }
@@ -520,7 +534,7 @@ addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimat
 addEventListener('resize', clock);
 
 /* ═══ UI ═══ */
-$$('[data-lang]').forEach(b => b.addEventListener('click', () => { LANG = b.dataset.lang; try { localStorage.setItem('p2_lang', LANG); } catch (e) {} render(); }));
+$$('[data-lang]').forEach(b => b.addEventListener('click', () => { LANG = b.dataset.lang; try { localStorage.setItem('p2_lang', LANG); } catch (e) {} document.documentElement.classList.add('settled'); render(); }));
 $('#nightBtn').addEventListener('click', () => { const d = document.documentElement, on = d.dataset.theme !== 'dark'; if (on) d.dataset.theme = 'dark'; else delete d.dataset.theme; try { localStorage.setItem('p2_night', on ? '1' : '0'); } catch (e) {} renderStatic(); clock(); });
 $('#clockBtn').addEventListener('click', () => { const o = $('#sheet').classList.toggle('open'); $('#clockBtn').setAttribute('aria-expanded', o); });
 $$('#sheet a').forEach(a => a.addEventListener('click', () => { $('#sheet').classList.remove('open'); $('#clockBtn').setAttribute('aria-expanded', false); }));
@@ -533,11 +547,6 @@ $('#shelf').addEventListener('click', e => {
   $('#bookDlg').showModal();
 });
 $('#bookDlg').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
-// live preview of the real site, loaded only when the section comes near
-new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect();
-  const f = document.createElement('iframe'); f.src = 'https://mrap0812.github.io/pantau-pln-banjarmasin/'; f.title = 'Pratinjau Pantau PLN Banjarmasin'; f.loading = 'lazy'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
-  f.onload = () => $('#frame .cover') && $('#frame .cover').remove(); $('#frame').prepend(f);
-}), { rootMargin: '400px' }).observe($('#frame'));
 $('#cform').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target, t = T[LANG], st = $('#fstat'), say = (m, c) => { st.textContent = m; st.className = 'fstat ' + (c || ''); };
@@ -554,8 +563,9 @@ $('#cform').addEventListener('submit', async e => {
 });
 $('#yr').textContent = new Date().getFullYear();
 try { DATA = JSON.parse($('#seed').textContent); } catch (e) {}
-render();
-fetch('../data.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => { if (d) { DATA = d; renderData(); } }).catch(() => {});
+render(); countUp();
+const SEED = $('#seed').textContent.trim();
+fetch('../data.json', { cache: 'no-cache' }).then(r => r.ok ? r.text() : null).then(x => { if (!x) return; let d; try { d = JSON.parse(x); } catch (e) { return; } if (JSON.stringify(d) === JSON.stringify(DATA)) return; DATA = d; renderData(); reveal(); clock(); countUp(); }).catch(() => {});
 </script>
 </body>
 </html>
