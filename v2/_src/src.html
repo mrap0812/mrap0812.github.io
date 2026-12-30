@@ -121,12 +121,12 @@ section.tod{padding:110px 0 100px;position:relative}
 
 /* ═══ SIANG: project logbook ═══ */
 .log{margin-top:34px;border-top:2px solid var(--ink)}
-.row{display:grid;grid-template-columns:70px 1.1fr 1.4fr auto;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:70px 1.1fr 1.4fr 140px;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
 .row .no{font:800 15px var(--fd);color:var(--accT);font-variant-numeric:tabular-nums}
 .row h3{font-size:22px}
 .row .stack{display:block;margin-top:4px;font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.02em}
 .row p{color:var(--ink2);font-size:15.5px}
-.row .acts{display:flex;gap:14px;white-space:nowrap;font-size:15px}
+.row .acts{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;font-size:15px}
 .row .acts .muted{color:var(--mute);font-weight:600}
 
 /* ═══ SENJA: experience ═══ */
@@ -368,7 +368,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="sky" aria-hidden="true"><i class="orb"></i></div>
   <div class="wrap">
     <p class="hour rv"><b>11.00</b><span data-i="hSiang">Siang · buku log</span></p>
-    <h2 class="sec-h rv" id="soreH" data-i="soreH">Yang lain sempat saya kerjakan</h2>
+    <h2 class="sec-h rv" id="soreH" data-i="soreH">Yang sudah saya bangun</h2>
     <div class="log" id="log"></div>
   </div>
 </section>
@@ -433,7 +433,7 @@ const T = {
     hPagi:'Pagi di tepi Martapura', headline:'Saya memburu pekerjaan *berulang*, lalu menyerahkannya ke *komputer*.',
     lead:'Saya Putra, IT Support di sebuah bank syariah di Banjarmasin. Siang hari saya merawat server, jaringan, dan perangkat kantor. Di sela itu saya mencari tugas yang dikerjakan manual tiap bulan, lalu membuat alat supaya tugas itu jalan sendiri.',
     cta1:'Lihat proyek', cta2:'Kirim kabar', caption:'Si burung hantu baru pulang jaga malam.',
-    hSiang:'Siang · buku log', soreH:'Yang lain sempat saya kerjakan', visit:'Kunjungi ↗', code:'Kode ↗', priv:'Kode tidak publik',
+    hSiang:'Siang · buku log', soreH:'Yang sudah saya bangun', visit:'Kunjungi ↗', code:'Kode ↗', priv:'Kode tidak publik',
     hSenja:'Senja · perjalanan', senjaH:'Dari mana saya datang',
     hMalam:'Malam · jam belajar', malamH:'Burung hantunya baru bangun', malamLead:'Malam adalah jam belajar. Ini rak sertifikat saya. Ambil satu buku untuk melihat detailnya.', close:'Tutup', issued:'terbit',
     hKontak:'Sebelum tidur · kirim kabar', conH:'Ada pekerjaan yang terus diulang dengan tangan?', conLead:'Ceritakan alurnya: dari mana datanya, siapa yang mengerjakan, dan bagian mana yang paling sering salah. Saya baca semua pesan dan membalas lewat email.',
@@ -443,7 +443,7 @@ const T = {
     hPagi:'Morning on the Martapura river', headline:'I hunt down *repetitive* work and hand it to a *computer*.',
     lead:"I'm Putra, IT Support at an Islamic bank in Banjarmasin. By day I look after servers, the network and office devices. In between, I look for tasks people do by hand every month and build tools so those tasks run on their own.",
     cta1:'See the projects', cta2:'Drop me a line', caption:'The owl just got home from the night shift.',
-    hSiang:'Midday · logbook', soreH:'Other things I have worked on', visit:'Visit ↗', code:'Code ↗', priv:'Code not public',
+    hSiang:'Midday · logbook', soreH:'Things I have built', visit:'Visit ↗', code:'Code ↗', priv:'Code not public',
     hSenja:'Dusk · the road so far', senjaH:'Where I come from',
     hMalam:'Night · study hours', malamH:'Now the owl wakes up', malamLead:'Night is for studying. This is my shelf of certificates. Pick a book to see the details.', close:'Close', issued:'issued',
     hKontak:'Before bed · drop me a line', conH:'Got a task you keep doing by hand?', conLead:"Tell me how it flows: where the data comes from, who does it, and which part goes wrong most often. I read every message and reply by email.",
