@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Putra — IT Support & Web Developer, Banjarmasin</title>
+<meta name="description" content="M. Ramadhan Adi Putra merawat infrastruktur IT sebuah bank syariah di Banjarmasin dan membangun alat web yang menghemat kerja orang.">
+<meta name="theme-color" content="#F5EEDF">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Putra — IT Support & Web Developer">
+<meta property="og:description" content="Merawat server sebuah bank syariah, membangun alat web yang menghemat kerja orang. Banjarmasin.">
+<meta property="og:url" content="https://mrap0812.github.io/v2/">
+<link rel="canonical" href="https://mrap0812.github.io/v2/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230F5E63'/%3E%3Ccircle cx='11' cy='14' r='5' fill='%23FFFDF8'/%3E%3Ccircle cx='21' cy='14' r='5' fill='%23FFFDF8'/%3E%3Ccircle cx='11' cy='14' r='2.4' fill='%231D2B2C'/%3E%3Ccircle cx='21' cy='14' r='2.4' fill='%231D2B2C'/%3E%3Cpath d='M14 19l2 3 2-3z' fill='%23E8743B'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Bricolage-Grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Plus-Jakarta-Sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* theme before paint: saved choice, else the device's */
+(function(){var t;try{t=localStorage.getItem('p2_theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var l;try{l=localStorage.getItem('p2_lang')}catch(e){}if(l)document.documentElement.lang=l;})();
+</script>
+<style>
+@font-face{font-family:'Bricolage';font-weight:600 800;font-display:swap;src:url(fonts/Bricolage-Grotesque.woff2) format('woff2')}
+@font-face{font-family:'Jakarta';font-weight:400 800;font-display:swap;src:url(fonts/Plus-Jakarta-Sans.woff2) format('woff2')}
+
+/* ═══ TOKENS: siang di sungai / malam di sungai ═══ */
+:root{
+  --paper:#F5EEDF;--paper2:#ECE2CC;--card:#FFFDF8;--ink:#1D2B2C;--ink2:#3B4C4D;--mute:#56676A;
+  --river:#0F5E63;--river2:#2F8A86;--riverL:#CFE6E0;--sun:#E8743B;--sunT:#A9471B;--leaf:#5E9A6C;--line:#D8CBB0;
+  --sky1:#F7D9B5;--sky2:#F3E6CF;--water1:#7FB8AE;--water2:#4E9A93;--water3:#2F7C78;--city:#C9B596;--cityWin:#F5EEDF;
+  --moon:#FFF3D6;--stars:0;--glow:0;
+  --shadow:0 1px 0 rgba(29,43,44,.06),0 12px 28px -14px rgba(29,43,44,.28);
+  --r:22px;--max:1180px;
+  --fd:'Bricolage',ui-sans-serif,system-ui,sans-serif;--fb:'Jakarta',ui-sans-serif,system-ui,sans-serif;
+}
+[data-theme="dark"]{
+  --paper:#0D1C1F;--paper2:#122A2E;--card:#16302F;--ink:#F1E9DA;--ink2:#D3C8B4;--mute:#A3B2AD;
+  --river:#6CCBC2;--river2:#4FB0A8;--riverL:#1C3D3E;--sun:#F2955E;--sunT:#F4A576;--leaf:#8CC49A;--line:#2A4A4B;
+  --sky1:#0F2A3A;--sky2:#173A44;--water1:#1C4B52;--water2:#163E45;--water3:#10313A;--city:#0A1A1E;--cityWin:#F2C46E;
+  --moon:#FFF3D6;--stars:1;--glow:1;
+  --shadow:0 1px 0 rgba(0,0,0,.2),0 16px 34px -16px rgba(0,0,0,.6);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--fb);overflow-x:clip;transition:background .4s,color .4s}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.wrap{width:min(100% - 32px,var(--max));margin-inline:auto}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-80px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;font-weight:700;text-decoration:none}
+.skip:focus{top:16px}
+h1,h2,h3{font-family:var(--fd);line-height:1.05;letter-spacing:-.02em}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sunT)}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--ink2);max-width:58ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .15s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--ink);color:var(--paper)}
+.btn.ghost{background:transparent}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--river);border-color:var(--river);color:var(--paper)}
+
+/* ═══ NAV ═══ */
+.nav{position:fixed;inset:12px 0 auto;z-index:50;pointer-events:none}
+.nav .bar{pointer-events:auto;position:relative;display:flex;align-items:center;gap:6px;width:min(100% - 24px,880px);margin-inline:auto;padding:6px 6px 6px 18px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);overflow:hidden}
+.logo{font-family:var(--fd);font-weight:800;font-size:20px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--sun);display:inline-block}
+.nav-links{display:flex;gap:2px}
+.nav-links a{padding:9px 14px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink2)}
+.nav-links a:hover,.nav-links a.on{background:var(--ink);color:var(--paper)}
+.seg{display:flex;padding:3px;border-radius:999px;background:var(--paper2)}
+.seg button{border:0;background:none;padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px;min-width:38px;min-height:34px}
+.seg button[aria-pressed="true"]{background:var(--sun);color:#1D2B2C}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:0;background:none;display:grid;place-items:center}
+.icon-btn:hover{background:var(--paper2)}
+.menu-btn{display:none;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:700;padding:0 18px;min-height:42px}
+.progress{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--sun);transform-origin:0 50%;transform:scaleX(var(--sp,0))}
+.sheet{pointer-events:auto;display:none;width:min(100% - 24px,880px);margin:8px auto 0;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.sheet a{display:block;padding:14px 16px;border-radius:14px;font:700 20px var(--fd);text-decoration:none}
+.sheet a:hover{background:var(--paper2)}
+.nav.open .sheet{display:block}
+@media(max-width:820px){.nav-links{display:none}.menu-btn{display:block}}
+
+/* ═══ SCENE ENGINE: tall section + sticky stage, --p = 0..1 ═══ */
+.scene{position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+
+/* ═══ HERO ═══ */
+#hero{height:190svh}
+#hero .stage{display:grid;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-top:70px}
+.hero-h{font-size:clamp(40px,min(5.6vw,8.6svh),84px);font-weight:800;margin:12px 0 20px}
+.hero-h .w{display:inline-block;transform:translate(calc(var(--dx)*var(--p,0)*1px),calc(var(--dy)*var(--p,0)*1px)) rotate(calc(var(--rt)*var(--p,0)*1deg));opacity:calc(1 - var(--p,0)*.85);will-change:transform}
+.hero-h .w.hl{color:var(--river)}
+.hero-copy .lead{margin-bottom:28px;opacity:calc(1 - var(--p,0)*1.6)}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;opacity:calc(1 - var(--p,0)*1.6)}
+.scene-art{position:relative;aspect-ratio:1/1;border-radius:32px;overflow:hidden;box-shadow:var(--shadow);transform:translateY(calc(var(--p,0)*-60px)) scale(calc(1 + var(--p,0)*.06))}
+.scene-art svg{width:100%;height:100%}
+.bubble{position:absolute;left:8%;top:9%;max-width:58%;background:var(--card);color:var(--ink);padding:12px 16px;border-radius:18px 18px 18px 4px;font-weight:700;font-size:15px;line-height:1.35;box-shadow:var(--shadow)}
+.bubble small{display:block;font-weight:500;color:var(--mute);font-size:13px;margin-top:2px}
+.bubble .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--leaf);margin-right:7px;vertical-align:1px;box-shadow:0 0 0 4px color-mix(in srgb,var(--leaf) 25%,transparent)}
+.scroll-hint{position:absolute;left:50%;bottom:22px;translate:-50% 0;font-size:13px;font-weight:600;color:var(--mute);opacity:calc(1 - var(--p,0)*4);display:flex;align-items:center;gap:8px}
+.scroll-hint i{width:2px;height:26px;background:var(--mute);display:block;animation:hint 1.8s ease-in-out infinite;transform-origin:top}
+@media(max-height:860px){.scroll-hint{display:none}}
+@keyframes hint{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+/* river scene motion */
+.bob{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-1deg)}}
+.wave{animation:wave 9s linear infinite}
+.wave.b{animation-duration:13s;animation-direction:reverse}
+@keyframes wave{to{transform:translateX(-200px)}}
+.blink{animation:blink 5s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.steam{animation:steam 2.6s ease-in-out infinite;transform-box:fill-box}
+@keyframes steam{0%{opacity:0;transform:translateY(4px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-12px)}}
+.twinkle{animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.night{opacity:var(--stars);transition:opacity .5s}
+.day{opacity:calc(1 - var(--stars));transition:opacity .5s}
+.glow{opacity:var(--glow);transition:opacity .5s}
+
+/* ═══ CASE STUDY (Pantau PLN) ═══ */
+#case{height:420svh;background:var(--river);color:#F5EEDF}
+[data-theme="dark"] #case{background:#0A2F33}
+#case .stage{display:grid;align-items:center}
+#case .eyebrow{color:#F7C59F}
+.case-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center;padding-top:60px}
+.case-h{font-size:clamp(34px,4.4vw,60px);font-weight:800;margin:12px 0 18px}
+.steps{list-style:none;position:relative;min-height:120px}
+.steps li{position:absolute;inset:0 0 auto;font-size:clamp(17px,1.7vw,21px);line-height:1.5;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s;color:#E9F3EF}
+.steps li.on{opacity:1;transform:none}
+.steps li b{display:block;font-family:var(--fd);font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#F7C59F;margin-bottom:6px}
+.dots{display:flex;gap:8px;margin:26px 0 22px}
+.dots i{width:28px;height:6px;border-radius:9px;background:rgba(245,238,223,.28);transition:background .3s,width .3s}
+.dots i.on{background:#F7C59F;width:44px}
+.case-links{display:flex;gap:12px;flex-wrap:wrap}
+.case-links .btn{border-color:#F5EEDF;color:#F5EEDF}
+.case-links .btn.pri{background:#F5EEDF;color:#0F3F43}
+.pipe{background:var(--card);color:var(--ink);border-radius:28px;padding:22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.pipe-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.pipe-top h3{font-size:18px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;position:relative;margin-bottom:18px}
+.flow::before{content:'';position:absolute;left:10%;right:10%;top:27px;height:3px;background:var(--line);border-radius:3px}
+.flow::after{content:'';position:absolute;left:10%;top:27px;height:3px;width:calc(80% * var(--fp,0));background:var(--sun);border-radius:3px;transition:width .4s}
+.node{position:relative;z-index:1;text-align:center;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--mute)}
+.node span{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 8px;border-radius:18px;background:var(--paper2);border:2px solid var(--line);transition:background .3s,border-color .3s,transform .3s}
+.node svg{width:26px;height:26px;stroke:var(--mute);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.node em{font-style:normal}
+.node.on{color:var(--ink)}
+.node.on span{background:var(--riverL);border-color:var(--river);transform:translateY(-3px)}
+.node.on svg{stroke:var(--river)}
+.board{border-radius:18px;background:var(--paper);padding:14px;border:1px solid var(--line)}
+.board-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.board-h b{font-family:var(--fd);font-size:16px}
+.board-h small{font-size:12px;color:var(--mute)}
+.slots{display:grid;gap:8px}
+.slot{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.slot .t{font-weight:700;font-variant-numeric:tabular-nums}
+.slot .st{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.slot .st.off{background:#F6D3C2;color:#8A3410}
+.slot .st.ok{background:#D5EBDD;color:#1E5A33}
+[data-theme="dark"] .slot .st.off{background:#4A2A1D;color:#F6C3A8}
+[data-theme="dark"] .slot .st.ok{background:#1D3D2A;color:#BFE6CB}
+.board-foot{margin-top:10px;font-size:12px;color:var(--mute)}
+.decide{background:var(--paper);padding:100px 0 40px}
+.decide h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:28px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+.dcard .n{font:800 15px var(--fd);color:var(--sunT)}
+.dcard h3{font-size:21px;margin:8px 0 8px}
+.dcard p{color:var(--ink2);font-size:15px}
+
+/* ═══ PROJECTS: vertical scroll → horizontal track ═══ */
+#projects{height:calc(100svh + var(--shift,0px))}
+#projects .stage{display:flex;flex-direction:column;justify-content:center;background:var(--paper2)}
+.proj-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px}
+.proj-head h2{font-size:clamp(34px,4.4vw,60px)}
+.proj-head p{color:var(--ink2);max-width:34ch}
+.track{display:flex;gap:22px;padding-inline:max(16px,calc((100vw - var(--max))/2));transform:translateX(calc(var(--p,0) * -1 * var(--shift,0px)));will-change:transform}
+.pcard{flex:0 0 min(78vw,400px);background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.pcard .art{height:190px;display:grid;place-items:center}
+.pcard .art svg{width:110px;height:110px}
+.pcard .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pcard h3{font-size:22px}
+.pcard p{color:var(--ink2);font-size:15px;flex:1}
+.pcard .meta{font-size:13px;font-weight:600;color:var(--mute)}
+.pcard .acts{display:flex;gap:14px;margin-top:6px;font-weight:700;font-size:15px}
+.pcard .acts a{color:var(--river);text-underline-offset:3px}
+.pcard.more{background:var(--ink);color:var(--paper);justify-content:center;align-items:flex-start;padding:30px;gap:14px}
+.pcard.more h3{font-size:26px}
+.pcard.more p{color:color-mix(in srgb,var(--paper) 80%,transparent)}
+.pcard.more .btn{border-color:var(--paper);color:var(--paper)}
+.riverline{position:relative;height:84px;margin-top:30px}
+.riverline .water{position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-linear-gradient(90deg,var(--water2) 0 22px,var(--water1) 22px 44px);opacity:.85;mask:radial-gradient(14px 10px at 50% 0,transparent 98%,#000) 0 0/44px 100%;-webkit-mask:radial-gradient(14px 10px at 50% 0,transparent 98%,#000) 0 0/44px 100%}
+.boat{position:absolute;bottom:14px;left:calc(4% + var(--p,0)*80%);width:150px;transition:left .1s linear}
+.boat svg{width:150px}
+
+/* ═══ EXPERIENCE ═══ */
+.exp{padding:110px 0 80px}
+.exp-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px}
+.exp-grid h2{font-size:clamp(34px,4.4vw,60px);position:sticky;top:110px}
+.tl{position:relative;padding-left:46px}
+.tl::before{content:'';position:absolute;left:14px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:3px}
+.tl .fill{position:absolute;left:14px;top:6px;width:3px;height:calc(var(--p,0)*100%);background:var(--sun);border-radius:3px}
+.tl .owl-mark{position:absolute;left:-6px;top:calc(var(--p,0)*100% - 22px);width:44px;height:44px;transition:top .1s linear}
+.ti{padding:0 0 38px}
+.ti .when{font-weight:700;font-size:14px;color:var(--sunT)}
+.ti h3{font-size:22px;margin:4px 0 6px}
+.ti h3 span{font-family:var(--fb);font-weight:600;color:var(--ink2);font-size:17px;letter-spacing:0}
+.ti p{color:var(--ink2);max-width:60ch}
+
+/* ═══ BOOKSHELF (certificates) ═══ */
+.shelf-sec{padding:40px 0 100px}
+.shelf-sec h2{font-size:clamp(30px,3.6vw,46px)}
+.shelf-sec .sub{color:var(--ink2);margin:8px 0 26px}
+.shelf{display:flex;align-items:flex-end;gap:6px;padding:0 18px;min-height:250px;border-bottom:16px solid #8A5A3B;border-radius:4px;flex-wrap:wrap;row-gap:0;position:relative}
+[data-theme="dark"] .shelf{border-bottom-color:#5A3B27}
+.book{height:var(--h,210px);width:var(--w,46px);border:0;border-radius:6px 6px 2px 2px;background:var(--c);color:#FFFDF8;writing-mode:vertical-rl;transform:rotate(180deg);font:700 13px/1.2 var(--fb);padding:12px 0;text-align:left;box-shadow:inset -4px 0 0 rgba(0,0,0,.15),inset 3px 0 0 rgba(255,255,255,.12);transition:transform .2s;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.book:hover,.book:focus-visible{transform:rotate(180deg) translateY(10px)}
+.book.lean{transform:rotate(186deg) translateX(-6px)}
+.book.lean:hover{transform:rotate(186deg) translateX(-6px) translateY(10px)}
+.shelf-owl{width:96px;align-self:flex-end;margin-left:auto}
+dialog{border:0;border-radius:var(--r);padding:28px;max-width:min(92vw,480px);background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(10,20,22,.55)}
+dialog h3{font-size:24px;margin:6px 0 10px}
+dialog p{color:var(--ink2)}
+dialog .x{margin-top:18px}
+
+/* ═══ CONTACT ═══ */
+.contact{padding:40px 0 60px}
+.cbox{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:var(--river);color:#F5EEDF;border-radius:36px;padding:clamp(24px,4vw,54px);position:relative;overflow:hidden}
+[data-theme="dark"] .cbox{background:#0A2F33}
+.cbox h2{font-size:clamp(34px,4.4vw,58px)}
+.cbox .lead{color:#DCEBE6;margin:14px 0 22px}
+.clinks{display:flex;flex-wrap:wrap;gap:10px}
+.clinks a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(245,238,223,.12);text-decoration:none;font-weight:600}
+.clinks a:hover{background:rgba(245,238,223,.24)}
+.sleep-owl{width:170px;margin-top:26px}
+form{background:var(--card);color:var(--ink);border-radius:26px;padding:24px;display:grid;gap:14px;align-self:start}
+label{font-weight:700;font-size:14px;display:grid;gap:6px}
+input,textarea{font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--river)}
+textarea{min-height:120px;resize:vertical}
+.hp{position:absolute!important;left:-9999px}
+.fstat{font-size:14px;font-weight:600;min-height:20px}
+.fstat.ok{color:var(--leaf)}.fstat.err{color:#C2410C}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--ink2)}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  .hero-grid,.case-grid,.exp-grid,.cbox{grid-template-columns:1fr}
+  /* phones: hero scrolls normally (content is taller than one screen); words don't scatter */
+  #hero{height:auto}
+  #hero .stage{position:relative;height:auto;padding-bottom:40px}
+  .hero-h .w,.hero-copy .lead,.hero-ctas{transform:none!important;opacity:1!important}
+  .scroll-hint{display:none}
+  .hero-grid{gap:26px;padding-top:96px}
+  .scene-art{max-width:460px;width:100%;margin-inline:auto;aspect-ratio:4/3;transform:none}
+  .pcard .art{height:130px}
+  .pcard .art svg{width:84px;height:84px}
+  .proj-head{margin-bottom:16px}
+  .riverline{margin-top:14px;height:70px}
+  .pcard p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:0 1 auto}
+  #case{height:auto}
+  #case .stage{position:relative;height:auto;padding:110px 0 70px}
+  .steps{min-height:0}
+  .steps li{position:static;opacity:1;transform:none;margin-bottom:18px}
+  .dots{display:none}
+  .cards3{grid-template-columns:1fr}
+  .exp-grid h2{position:static}
+  .proj-head{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:560px){
+  .flow{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .node em{font-size:10.5px;display:block;word-break:break-word}
+  .node span{width:46px;height:46px;border-radius:14px}
+  .node{font-size:11.5px}
+  .flow::before,.flow::after{top:22px}
+  .hero-h{font-size:clamp(40px,12vw,56px)}
+  .book{--w:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important}
+  .scene,#hero,#case,#projects{height:auto!important}
+  .stage{position:relative;height:auto;padding:100px 0 60px}
+  .hero-h .w,.hero-copy .lead,.hero-ctas,.scene-art{transform:none!important;opacity:1!important}
+  .track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+  .pcard{scroll-snap-align:start}
+  .steps li{position:static;opacity:1;transform:none;margin-bottom:16px}
+}
+@media print{.nav,.scene-art,.riverline,.sleep-owl,form,.scroll-hint{display:none!important}.stage{position:static;height:auto}#hero,#case,#projects{height:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Lewati ke konten</a>
+
+<!-- ═══ OWL SPRITES (original mascot) ═══ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="owl" viewBox="0 0 120 130">
+      <path d="M34 22 L40 4 L52 18 Z M86 22 L80 4 L68 18 Z" fill="#20484B"/>
+      <path d="M60 14c30 0 46 22 46 52 0 34-20 58-46 58S14 100 14 66c0-30 16-52 46-52z" fill="#2B6266"/>
+      <path d="M60 58c18 0 28 14 28 32s-12 30-28 30-28-12-28-30 10-32 28-32z" fill="#F3E3C3"/>
+      <path d="M48 82l4 5 4-5M60 92l4 5 4-5M48 102l4 5 4-5M64 104l4 5" stroke="#D8BE8F" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <circle cx="42" cy="50" r="17" fill="#FFFDF8"/><circle cx="78" cy="50" r="17" fill="#FFFDF8"/>
+      <g class="blink"><circle cx="44" cy="51" r="8" fill="#1D2B2C"/><circle cx="76" cy="51" r="8" fill="#1D2B2C"/><circle cx="47" cy="48" r="2.6" fill="#fff"/><circle cx="79" cy="48" r="2.6" fill="#fff"/></g>
+      <path d="M55 62 L60 72 L65 62 Z" fill="#E8743B"/>
+      <path d="M16 70c-6 14-2 30 10 38 0-14 2-26 8-34z M104 70c6 14 2 30-10 38 0-14-2-26-8-34z" fill="#20484B"/>
+      <path d="M44 122l-4 6M50 123l0 6M70 123l0 6M76 122l4 6" stroke="#E8743B" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="owl-sleep" viewBox="0 0 120 130">
+      <path d="M34 22 L40 4 L52 18 Z M86 22 L80 4 L68 18 Z" fill="#20484B"/>
+      <path d="M60 14c30 0 46 22 46 52 0 34-20 58-46 58S14 100 14 66c0-30 16-52 46-52z" fill="#2B6266"/>
+      <path d="M60 58c18 0 28 14 28 32s-12 30-28 30-28-12-28-30 10-32 28-32z" fill="#F3E3C3"/>
+      <circle cx="42" cy="50" r="17" fill="#3A777B"/><circle cx="78" cy="50" r="17" fill="#3A777B"/>
+      <path d="M32 52c6 6 14 6 20 0M68 52c6 6 14 6 20 0" stroke="#F3E3C3" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M55 62 L60 72 L65 62 Z" fill="#E8743B"/>
+      <path d="M16 70c-6 14-2 30 10 38 0-14 2-26 8-34z M104 70c6 14 2 30-10 38 0-14-2-26-8-34z" fill="#20484B"/>
+    </symbol>
+    <symbol id="owl-fly" viewBox="0 0 160 110">
+      <path d="M80 20c22 0 34 16 34 38 0 26-15 44-34 44S46 84 46 58c0-22 12-38 34-38z" fill="#2B6266"/>
+      <path d="M48 52C28 30 10 34 2 40c12 2 18 10 24 22 6-4 14-6 22-4zM112 52c20-22 38-18 46-12-12 2-18 10-24 22-6-4-14-6-22-4z" fill="#20484B"/>
+      <path d="M80 56c12 0 20 10 20 22s-8 22-20 22-20-10-20-22 8-22 20-22z" fill="#F3E3C3"/>
+      <circle cx="68" cy="46" r="11" fill="#FFFDF8"/><circle cx="92" cy="46" r="11" fill="#FFFDF8"/>
+      <circle cx="69" cy="47" r="5" fill="#1D2B2C"/><circle cx="91" cy="47" r="5" fill="#1D2B2C"/>
+      <path d="M76 56 L80 63 L84 56 Z" fill="#E8743B"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ═══ NAV ═══ -->
+<header class="nav" id="nav">
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="Putra — ke atas"><i></i>Putra</a>
+    <nav class="nav-links" aria-label="Utama">
+      <a href="#case" data-i="nCase">Studi kasus</a>
+      <a href="#projects" data-i="nProj">Proyek</a>
+      <a href="#experience" data-i="nExp">Pengalaman</a>
+      <a href="#contact" data-i="nContact">Kontak</a>
+    </nav>
+    <div class="seg" role="group" aria-label="Bahasa"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    <button class="icon-btn" type="button" id="themeBtn" aria-label="Ganti tema" data-i-aria="theme">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="day" d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4"/><circle class="day" cx="12" cy="12" r="4"/><path class="night" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="sheet" data-i="menu">Menu</button>
+    <span class="progress" aria-hidden="true"></span>
+  </div>
+  <div class="sheet" id="sheet">
+    <a href="#case" data-i="nCase">Studi kasus</a><a href="#projects" data-i="nProj">Proyek</a><a href="#experience" data-i="nExp">Pengalaman</a><a href="#contact" data-i="nContact">Kontak</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ═══ HERO ═══ -->
+<section class="scene" id="hero" data-scene>
+  <span id="top"></span>
+  <div class="stage">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i="eyebrow">IT Support · Web Developer · Banjarmasin</p>
+        <h1 class="hero-h" id="heroH"></h1>
+        <p class="lead" id="heroLead"></p>
+        <div class="hero-ctas">
+          <a class="btn pri" href="#case" data-i="cta1">Lihat cara saya bekerja</a>
+          <a class="btn ghost" href="#contact" data-i="cta2">Hubungi saya</a>
+        </div>
+      </div>
+      <div class="scene-art" aria-hidden="true">
+        <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs>
+          <rect width="600" height="600" fill="url(#sky)"/>
+          <g class="night"><circle class="twinkle" cx="80" cy="70" r="2" fill="#FFF3D6"/><circle cx="160" cy="120" r="1.6" fill="#FFF3D6"/><circle class="twinkle" cx="250" cy="60" r="2.2" fill="#FFF3D6" style="animation-delay:1s"/><circle cx="340" cy="110" r="1.5" fill="#FFF3D6"/><circle class="twinkle" cx="530" cy="150" r="2" fill="#FFF3D6" style="animation-delay:2s"/><circle cx="430" cy="40" r="1.8" fill="#FFF3D6"/></g>
+          <circle class="day" cx="470" cy="120" r="46" fill="#F6B37A"/>
+          <g class="night"><circle cx="470" cy="110" r="40" fill="#FFF3D6"/><circle cx="486" cy="100" r="36" fill="var(--sky1)"/></g>
+          <!-- Banjarmasin skyline: dome + minaret, bubungan tinggi roofs, tower -->
+          <g fill="var(--city)">
+            <rect x="20" y="300" width="70" height="80"/><path d="M20 300 L55 250 L90 300z"/>
+            <rect x="100" y="270" width="16" height="110"/><path d="M98 270 L108 236 L118 270z"/>
+            <path d="M128 330a42 42 0 0 1 84 0z"/><rect x="128" y="330" width="84" height="50"/><rect x="168" y="270" width="4" height="22"/>
+            <rect x="230" y="290" width="58" height="90"/><path d="M226 290 L259 232 L292 290z"/>
+            <rect x="305" y="250" width="44" height="130"/><rect x="360" y="300" width="70" height="80"/><path d="M356 300 L395 260 L434 300z"/>
+            <rect x="445" y="230" width="22" height="150"/><rect x="452" y="214" width="8" height="18"/>
+            <rect x="480" y="310" width="110" height="70"/><path d="M476 310 L535 268 L594 310z"/>
+          </g>
+          <g fill="var(--cityWin)" class="glow"><rect x="40" y="320" width="8" height="10"/><rect x="62" y="340" width="8" height="10"/><rect x="246" y="310" width="8" height="10"/><rect x="266" y="334" width="8" height="10"/><rect x="316" y="270" width="8" height="10"/><rect x="330" y="300" width="8" height="10"/><rect x="376" y="320" width="8" height="10"/><rect x="452" y="250" width="8" height="10"/><rect x="500" y="330" width="8" height="10"/><rect x="540" y="330" width="8" height="10"/></g>
+          <!-- river -->
+          <rect y="372" width="600" height="228" fill="var(--water1)"/>
+          <g class="wave"><path d="M0 392 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V600 H0z" fill="var(--water2)"/></g>
+          <g class="wave b"><path d="M0 450 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V600 H0z" fill="var(--water3)"/></g>
+          <!-- klotok boat -->
+          <g class="bob" style="transform-origin:150px 430px">
+            <path d="M80 420 h150 l-22 28 h-108z" fill="#A9471B"/><path d="M92 420 h126 l-6 8 h-114z" fill="#E8743B"/>
+            <rect x="120" y="388" width="70" height="32" rx="4" fill="#F3E3C3"/><rect x="114" y="382" width="82" height="9" rx="3" fill="#2F7C78"/>
+            <rect x="130" y="396" width="14" height="12" fill="#2F7C78"/><rect x="152" y="396" width="14" height="12" fill="#2F7C78"/><rect x="174" y="396" width="10" height="12" fill="#2F7C78"/>
+          </g>
+          <!-- rumah lanting (floating house) + dock post with owl -->
+          <g>
+            <rect x="350" y="410" width="200" height="16" fill="#8A5A3B"/><rect x="360" y="426" width="180" height="10" fill="#6E4630"/>
+            <rect x="372" y="440" width="10" height="60" fill="#6E4630"/><rect x="520" y="440" width="10" height="60" fill="#6E4630"/>
+            <rect x="380" y="352" width="140" height="58" fill="#E9D5B0"/><path d="M370 356 L450 312 L530 356z" fill="#A9471B"/>
+            <rect x="404" y="370" width="26" height="40" fill="#2F7C78"/><rect x="452" y="372" width="40" height="22" fill="#F5EEDF" stroke="#6E4630" stroke-width="3"/>
+            <rect x="452" y="372" width="40" height="22" fill="#F2C46E" class="glow"/>
+          </g>
+          <!-- desk on the deck: laptop + coffee + owl -->
+          <rect x="250" y="404" width="104" height="8" rx="3" fill="#6E4630"/><rect x="262" y="412" width="6" height="40" fill="#6E4630"/><rect x="336" y="412" width="6" height="40" fill="#6E4630"/>
+          <path d="M268 404 l8 -34 h56 l-8 34z" fill="#1D2B2C"/><path d="M276 370 h56 l-2 6 h-56z" fill="#2F8A86"/>
+          <path d="M282 392 h30" stroke="#6CCBC2" stroke-width="3" class="glow"/>
+          <rect x="336" y="388" width="14" height="16" rx="3" fill="#F5EEDF"/><path class="steam" d="M340 382 q3 -6 0 -12M346 382 q3 -6 0 -12" stroke="#F5EEDF" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <use href="#owl" x="198" y="318" width="80" height="88"/>
+        </svg>
+        <div class="bubble"><span class="dot"></span><span data-i="bubble">Server aman.</span><small data-i="bubble2">Kopi masih hangat.</small></div>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><i></i><span data-i="scroll">Gulir</span></div>
+  </div>
+</section>
+
+<!-- ═══ CASE STUDY ═══ -->
+<section class="scene" id="case" data-scene aria-labelledby="caseH">
+  <div class="stage">
+    <div class="wrap case-grid">
+      <div>
+        <p class="eyebrow" data-i="caseEye">Studi kasus · proyek warga</p>
+        <h2 class="case-h" id="caseH" data-i="caseH">Pantau PLN Banjarmasin</h2>
+        <ol class="steps" id="steps"></ol>
+        <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="case-links">
+          <a class="btn pri" href="https://mrap0812.github.io/pantau-pln-banjarmasin/" target="_blank" rel="noopener" data-i="caseLive">Buka situsnya ↗</a>
+          <a class="btn ghost" href="https://github.com/mrap0812/pantau-pln-banjarmasin" target="_blank" rel="noopener" data-i="caseCode">Lihat kode ↗</a>
+        </div>
+      </div>
+      <div class="pipe" id="pipe">
+        <div class="pipe-top"><h3 data-i="pipeH">Alur pembaruan jadwal</h3>
+          <div class="seg" role="group" aria-label="ULP" id="ulpSeg"><button type="button" data-ulp="lm" aria-pressed="true">Lambung Mangkurat</button><button type="button" data-ulp="ay" aria-pressed="false">Ahmad Yani</button></div>
+        </div>
+        <div class="flow" id="flow">
+          <div class="node"><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><em data-i="f1">Berita PLN</em></div>
+          <div class="node"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><em data-i="f2">Cek terjadwal</em></div>
+          <div class="node"><span><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l2 2 3-4"/></svg></span><em data-i="f3">Urai jadwal</em></div>
+          <div class="node"><span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg></span><em data-i="f4">Arsip bukti</em></div>
+          <div class="node"><span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><em data-i="f5">Situs diperbarui</em></div>
+        </div>
+        <div class="board">
+          <div class="board-h"><b id="boardTitle">ULP Lambung Mangkurat</b><small data-i="boardDemo">Data contoh, bukan jadwal asli</small></div>
+          <div class="slots" id="slots"></div>
+          <p class="board-foot" data-i="boardFoot">Di situs aslinya, warga juga melihat statistik dan pola pemadaman per wilayah.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="decide" aria-labelledby="decH">
+  <div class="wrap">
+    <p class="eyebrow" data-i="decEye">Keputusan yang akan saya ambil lagi</p>
+    <h2 id="decH" data-i="decH">Kecil, gratis, dan tidak bergantung pada saya.</h2>
+    <div class="cards3">
+      <article class="dcard"><div class="n">01</div><h3 data-i="d1h">Situs statis + GitHub Actions</h3><p data-i="d1p">Jadwal diperbarui oleh pekerjaan terjadwal di GitHub, bukan dari laptop saya. Situs tetap jalan saat saya tidur, tanpa biaya server.</p></article>
+      <article class="dcard"><div class="n">02</div><h3 data-i="d2h">Bukti sumber ikut diarsipkan</h3><p data-i="d2p">Setiap jadwal disimpan bersama sumbernya. Kalau pengumuman berubah atau hilang, catatannya tetap ada.</p></article>
+      <article class="dcard"><div class="n">03</div><h3 data-i="d3h">Fakta netral, satir di tempatnya</h3><p data-i="d3p">Halaman data ditulis netral dan faktual. Humor dan kritik hanya ada di gim kecilnya, supaya data tetap bisa dipercaya.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ═══ -->
+<section class="scene" id="projects" data-scene data-hscroll aria-labelledby="projH">
+  <div class="stage">
+    <div class="wrap proj-head">
+      <div><p class="eyebrow" data-i="projEye">Proyek lain</p><h2 id="projH" data-i="projH">Yang pernah saya bangun</h2></div>
+      <p data-i="projSub">Dari sistem keputusan sampai situs lembaga. Gulir terus, perahunya ikut jalan.</p>
+    </div>
+    <div class="track" id="track"></div>
+    <div class="riverline" aria-hidden="true"><div class="water"></div>
+      <div class="boat"><svg viewBox="0 0 150 70"><path d="M10 40 h130 l-20 24 h-92z" fill="#A9471B"/><path d="M20 40 h112 l-5 6 h-102z" fill="#E8743B"/><rect x="40" y="16" width="60" height="24" rx="3" fill="#F3E3C3"/><rect x="35" y="11" width="70" height="7" rx="3" fill="#2F7C78"/><use href="#owl" x="102" y="2" width="36" height="40"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section class="exp scene" id="experience" data-scene aria-labelledby="expH">
+  <div class="wrap exp-grid">
+    <h2 id="expH" data-i="expH">Pengalaman &amp; pendidikan</h2>
+    <div class="tl" id="tl"><div class="fill"></div><svg class="owl-mark" viewBox="0 0 160 110" aria-hidden="true"><use href="#owl-fly"/></svg><div id="tlItems"></div></div>
+  </div>
+</section>
+
+<!-- ═══ BOOKSHELF ═══ -->
+<section class="shelf-sec" aria-labelledby="shelfH">
+  <div class="wrap">
+    <p class="eyebrow" data-i="shelfEye">Sertifikat</p>
+    <h2 id="shelfH" data-i="shelfH">Rak belajar</h2>
+    <p class="sub" data-i="shelfSub">Ambil satu buku untuk melihat detailnya.</p>
+    <div class="shelf" id="shelf"></div>
+  </div>
+  <dialog id="bookDlg" aria-labelledby="bookT"><p class="eyebrow" id="bookE"></p><h3 id="bookT"></h3><p id="bookD"></p><button class="btn ghost x" type="button" data-i="close" onclick="this.closest('dialog').close()">Tutup</button></dialog>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="contact" id="contact" aria-labelledby="conH">
+  <div class="wrap cbox">
+    <div>
+      <p class="eyebrow" style="color:#F7C59F" data-i="conEye">Kontak</p>
+      <h2 id="conH" data-i="conH">Ceritakan apa yang perlu dibuat.</h2>
+      <p class="lead" data-i="conLead">Beberapa kalimat tentang proyekmu, atau posisi yang sedang dibuka. Saya balas lewat email.</p>
+      <div class="clinks" id="clinks"></div>
+      <svg class="sleep-owl" viewBox="0 0 120 130" aria-hidden="true"><use href="#owl-sleep"/></svg>
+    </div>
+    <form id="cform" method="POST" novalidate>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label><span data-i="fName">Nama</span><input name="name" required maxlength="80" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <label><span data-i="fMsg">Pesan</span><textarea name="message" required minlength="10" maxlength="3000"></textarea></label>
+      <button class="btn pri" type="submit" data-i="fSend">Kirim pesan</button>
+      <p class="fstat" id="fstat" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr">2026</span> M. Ramadhan Adi Putra · <span data-i="made">dibuat di Banjarmasin</span></span><a href="../" data-i="v1">Versi Save File (retro) →</a></div></footer>
+
+<script type="application/json" id="seed">__SEED__</script>
+<script>
+'use strict';
+/* ═══ COPY (ID/EN) ═══ */
+const T = {
+  id: {
+    skip:'Lewati ke konten', nCase:'Studi kasus', nProj:'Proyek', nExp:'Pengalaman', nContact:'Kontak', menu:'Menu', theme:'Ganti tema',
+    eyebrow:'IT Support · Web Developer · Banjarmasin',
+    headline:'Saya merawat server, lalu membangun alat yang menghemat kerja orang.',
+    hl:['server,','alat'],
+    lead:'Saya Putra. Sehari-hari saya menjaga infrastruktur IT sebuah bank syariah di Banjarmasin. Di sela itu saya membangun situs dan otomasi kecil yang membuat pekerjaan rutin jadi lebih cepat dan lebih jarang salah.',
+    cta1:'Lihat cara saya bekerja', cta2:'Hubungi saya', bubble:'Server aman.', bubble2:'Kopi masih hangat.', scroll:'Gulir',
+    caseEye:'Studi kasus · proyek warga', caseH:'Pantau PLN Banjarmasin', caseLive:'Buka situsnya ↗', caseCode:'Lihat kode ↗',
+    steps:[
+      ['Masalahnya','Jadwal pemadaman bergilir tersebar di berbagai pengumuman. Warga harus mencari sendiri apakah wilayahnya kena giliran hari ini.'],
+      ['Sumber','Situs mengambil jadwal dari berita dan pengumuman resmi PLN untuk ULP Lambung Mangkurat dan Ahmad Yani.'],
+      ['Otomatis','GitHub Actions memeriksa sumber secara terjadwal. Pembaruan tidak lagi bergantung pada laptop saya yang menyala.'],
+      ['Jejak','Setiap jadwal diurai per wilayah dan bukti sumbernya diarsipkan otomatis, supaya catatannya bisa diperiksa ulang.'],
+      ['Hasil','Warga cukup membuka satu halaman: jadwal, statistik, dan pola pemadaman per wilayah, tanpa login dan gratis.']
+    ],
+    pipeH:'Alur pembaruan jadwal', f1:'Berita PLN', f2:'Cek terjadwal', f3:'Urai jadwal', f4:'Arsip bukti', f5:'Situs diperbarui',
+    boardDemo:'Data contoh, bukan jadwal asli', boardFoot:'Di situs aslinya, warga juga melihat statistik dan pola pemadaman per wilayah.',
+    off:'Padam', on:'Menyala',
+    decEye:'Keputusan yang akan saya ambil lagi', decH:'Kecil, gratis, dan tidak bergantung pada saya.',
+    d1h:'Situs statis + GitHub Actions', d1p:'Jadwal diperbarui oleh pekerjaan terjadwal di GitHub, bukan dari laptop saya. Situs tetap jalan saat saya tidur, tanpa biaya server.',
+    d2h:'Bukti sumber ikut diarsipkan', d2p:'Setiap jadwal disimpan bersama sumbernya. Kalau pengumuman berubah atau hilang, catatannya tetap ada.',
+    d3h:'Fakta netral, satir di tempatnya', d3p:'Halaman data ditulis netral dan faktual. Humor dan kritik hanya ada di gim kecilnya, supaya data tetap bisa dipercaya.',
+    projEye:'Proyek lain', projH:'Yang pernah saya bangun', projSub:'Dari sistem keputusan sampai situs lembaga. Gulir terus, perahunya ikut jalan.',
+    visit:'Kunjungi', code:'Kode', priv:'Kode tidak publik', moreH:'Proyekmu berikutnya?', moreP:'Butuh situs, dasbor, atau otomasi kecil yang menghemat waktu tim? Ayo ngobrol.', moreB:'Kirim pesan',
+    expH:'Pengalaman & pendidikan', shelfEye:'Sertifikat', shelfH:'Rak belajar', shelfSub:'Ambil satu buku untuk melihat detailnya.', close:'Tutup', issued:'Terbit',
+    conEye:'Kontak', conH:'Ceritakan apa yang perlu dibuat.', conLead:'Beberapa kalimat tentang proyekmu, atau posisi yang sedang dibuka. Saya balas lewat email.',
+    fName:'Nama', fMsg:'Pesan', fSend:'Kirim pesan', sending:'Mengirim…', sent:'Terkirim. Terima kasih, saya balas secepatnya.', fail:'Gagal terkirim. Coba lagi, atau kirim email langsung.', wait:'Tunggu sebentar sebelum mengirim lagi.', invalid:'Lengkapi nama, email yang valid, dan pesan minimal 10 karakter.',
+    made:'dibuat di Banjarmasin', v1:'Versi Save File (retro) →'
+  },
+  en: {
+    skip:'Skip to content', nCase:'Case study', nProj:'Projects', nExp:'Experience', nContact:'Contact', menu:'Menu', theme:'Switch theme',
+    eyebrow:'IT Support · Web Developer · Banjarmasin',
+    headline:'I look after servers, then build tools that save people work.',
+    hl:['servers,','tools'],
+    lead:"I'm Putra. By day I keep the IT infrastructure of an Islamic bank in Banjarmasin running. In between, I build websites and small automations that make routine work faster and less error-prone.",
+    cta1:'See how I work', cta2:'Get in touch', bubble:'Servers are fine.', bubble2:'Coffee is still warm.', scroll:'Scroll',
+    caseEye:'Case study · community project', caseH:'Pantau PLN Banjarmasin', caseLive:'Open the site ↗', caseCode:'View the code ↗',
+    steps:[
+      ['The problem','Rolling blackout schedules were scattered across announcements. Residents had to dig to find out whether their area was on today.'],
+      ['Sources','The site takes schedules from PLN news and official announcements for the Lambung Mangkurat and Ahmad Yani service units.'],
+      ['Automatic','GitHub Actions checks the sources on a schedule. Updates no longer depend on my laptop being on.'],
+      ['A paper trail','Each schedule is parsed per area and its source is archived automatically, so the record can be checked later.'],
+      ['The result','Residents open one page: schedules, statistics and blackout patterns per area. No login, no cost.']
+    ],
+    pipeH:'How a schedule gets updated', f1:'PLN news', f2:'Scheduled check', f3:'Parse schedule', f4:'Archive source', f5:'Site updated',
+    boardDemo:'Sample data, not a real schedule', boardFoot:'On the real site, residents also see blackout statistics and patterns per area.',
+    off:'Off', on:'On',
+    decEye:"Decisions I'd make again", decH:"Small, free, and it doesn't depend on me.",
+    d1h:'Static site + GitHub Actions', d1p:"Schedules are refreshed by a scheduled job on GitHub, not from my laptop. The site keeps working while I sleep, with no server bill.",
+    d2h:'Keep the source with the data', d2p:'Every schedule is stored with its source. If an announcement changes or disappears, the record stays.',
+    d3h:'Neutral facts, satire in its place', d3p:'The data pages are neutral and factual. Humour and criticism live only in the small game, so the data stays trustworthy.',
+    projEye:'Other projects', projH:"Things I've built", projSub:'From decision support to institutional sites. Keep scrolling, the boat follows.',
+    visit:'Visit', code:'Code', priv:'Code not public', moreH:'Your project next?', moreP:'Need a site, a dashboard or a small automation that saves your team time? Let’s talk.', moreB:'Send a message',
+    expH:'Experience & education', shelfEye:'Certificates', shelfH:'The learning shelf', shelfSub:'Pick a book to see the details.', close:'Close', issued:'Issued',
+    conEye:'Contact', conH:'Tell me what you need built.', conLead:"A few lines about your project, or the role you're hiring for. I'll reply by email.",
+    fName:'Name', fMsg:'Message', fSend:'Send message', sending:'Sending…', sent:"Sent. Thank you, I'll reply soon.", fail:"Couldn't send. Try again, or email me directly.", wait:'Please wait a moment before sending again.', invalid:'Please add your name, a valid email and a message of at least 10 characters.',
+    made:'made in Banjarmasin', v1:'Save File version (retro) →'
+  }
+};
+let LANG = document.documentElement.lang === 'en' ? 'en' : 'id';
+let DATA = null;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L = (o, k) => (LANG === 'en' && o && o[k + '_en']) ? o[k + '_en'] : ((o && o[k]) ?? '');
+const safeUrl = u => { u = String(u || '').trim(); return /^(https?:\/\/|mailto:|tel:)/i.test(u) ? u : ''; };
+const title = s => String(s || '').toLowerCase().replace(/(^|[\s(\/-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/\bIt\b/g, 'IT').replace(/\bIct\b/g, 'ICT').replace(/\bBprs\b/g, 'BPRS').replace(/\bPt\.?/g, 'PT');
+
+/* ═══ RENDER ═══ */
+function renderStatic() {
+  const t = T[LANG];
+  document.documentElement.lang = LANG;
+  $$('[data-i]').forEach(el => { const v = t[el.dataset.i]; if (typeof v === 'string') el.textContent = v; });
+  $$('[data-i-aria]').forEach(el => el.setAttribute('aria-label', t[el.dataset.iAria]));
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === LANG));
+  // headline words (each scatters on scroll)
+  const words = t.headline.split(' ');
+  $('#heroH').innerHTML = words.map((w, i) => {
+    const s = Math.sin(i * 12.9898) * 43758.5453, r = s - Math.floor(s);
+    const dx = Math.round((i % 2 ? 1 : -1) * (60 + r * 220)), dy = Math.round(-80 + r * 260), rt = Math.round((r - .5) * 40);
+    return `<span class="w${t.hl.includes(w) ? ' hl' : ''}" style="--dx:${dx};--dy:${dy};--rt:${rt}">${esc(w)}</span>`;
+  }).join(' ');
+  $('#heroLead').textContent = t.lead;
+  $('#steps').innerHTML = t.steps.map(([h, p], i) => `<li data-s="${i}"><b>${esc(h)}</b>${esc(p)}</li>`).join('');
+  renderBoard();
+}
+const BOARD = { lm: [['08.00–10.00','off','Wilayah A'],['10.00–12.00','ok','Wilayah B'],['13.00–15.00','off','Wilayah C'],['15.00–17.00','ok','Wilayah D']],
+                ay: [['09.00–11.00','ok','Wilayah E'],['11.00–13.00','off','Wilayah F'],['14.00–16.00','off','Wilayah G'],['16.00–18.00','ok','Wilayah H']] };
+let ULP = 'lm';
+function renderBoard() {
+  const t = T[LANG];
+  $('#boardTitle').textContent = 'ULP ' + (ULP === 'lm' ? 'Lambung Mangkurat' : 'Ahmad Yani');
+  $('#slots').innerHTML = BOARD[ULP].map(([h, s, a]) => `<div class="slot"><span class="t">${h}</span><span>${a}</span><span class="st ${s}">${s === 'off' ? t.off : t.on}</span></div>`).join('');
+  $$('#ulpSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ulp === ULP));
+}
+const ART = {
+  bank: '<path d="M16 44 L55 20 L94 44z" fill="#0F5E63"/><rect x="22" y="46" width="66" height="6" fill="#0F5E63"/><rect x="28" y="56" width="8" height="30" fill="#2F8A86"/><rect x="44" y="56" width="8" height="30" fill="#2F8A86"/><rect x="60" y="56" width="8" height="30" fill="#2F8A86"/><rect x="76" y="56" width="8" height="30" fill="#2F8A86"/><rect x="18" y="88" width="74" height="8" fill="#0F5E63"/>',
+  dome: '<path d="M25 70a30 30 0 0 1 60 0z" fill="#E8743B"/><rect x="25" y="70" width="60" height="26" fill="#0F5E63"/><rect x="51" y="30" width="8" height="12" fill="#0F5E63"/><rect x="88" y="40" width="9" height="56" fill="#0F5E63"/><path d="M86 40 L92.5 24 L99 40z" fill="#E8743B"/><rect x="47" y="78" width="16" height="18" rx="8" fill="#F5EEDF"/>',
+  chart: '<rect x="18" y="20" width="74" height="70" rx="8" fill="#FFFDF8"/><circle cx="38" cy="44" r="7" fill="#E8743B"/><circle cx="60" cy="58" r="7" fill="#0F5E63"/><circle cx="74" cy="38" r="7" fill="#2F8A86"/><circle cx="44" cy="70" r="6" fill="#E8743B"/><circle cx="72" cy="72" r="6" fill="#0F5E63"/><path d="M28 82h56" stroke="#D8CBB0" stroke-width="3"/>',
+  web: '<rect x="14" y="24" width="82" height="60" rx="8" fill="#FFFDF8"/><rect x="14" y="24" width="82" height="12" rx="6" fill="#0F5E63"/><rect x="24" y="44" width="34" height="30" rx="4" fill="#E8743B"/><path d="M66 48h22M66 58h18M66 68h22" stroke="#2F8A86" stroke-width="4" stroke-linecap="round"/>'
+};
+const BG = ['#F6D9C2', '#CFE6E0', '#F3E3C3', '#DCE3F2', '#E3EFD9'];
+function artFor(p) { const s = (p.title + ' ' + p.stack).toLowerCase(); const k = /bank|bprs/.test(s) ? 'bank' : /masjid|mosque/.test(s) ? 'dome' : /spk|k-means|raskin/.test(s) ? 'chart' : 'web'; return ART[k]; }
+function renderData() {
+  if (!DATA) return;
+  const t = T[LANG], D = DATA;
+  // projects
+  const cards = (D.portfolio || []).map((p, i) => {
+    const u = safeUrl(p.url), isGh = /github\.com/.test(u), repo = p.repo ? `https://github.com/${(D.github && D.github.user) || 'mrap0812'}/${p.repo}` : (isGh ? u : '');
+    const live = !isGh && u && p.status !== 'private' ? u : '';
+    const acts = [live && `<a href="${esc(live)}" target="_blank" rel="noopener">${t.visit} ↗</a>`, repo && `<a href="${esc(repo)}" target="_blank" rel="noopener">${t.code} ↗</a>`, !live && !repo && `<span class="meta">${t.priv}</span>`].filter(Boolean).join('');
+    return `<article class="pcard"><div class="art" style="background:${BG[i % BG.length]}"><svg viewBox="0 0 110 110" aria-hidden="true">${artFor(p)}</svg></div><div class="body"><h3>${esc(L(p, 'title'))}</h3><p>${esc(L(p, 'desc'))}</p><span class="meta">${esc(p.stack || '')}</span><div class="acts">${acts}</div></div></article>`;
+  });
+  cards.push(`<article class="pcard more"><h3>${t.moreH}</h3><p>${t.moreP}</p><a class="btn ghost" href="#contact">${t.moreB}</a></article>`);
+  $('#track').innerHTML = cards.join('');
+  // timeline
+  const items = (D.work || []).map(w => [L(w, 'period'), title(L(w, 'role')), w.org, L(w, 'desc')])
+    .concat((D.edu || []).map(e => [(String(L(e, 'deg')).match(/\d{4}\s*[–-]\s*\d{4}/) || [''])[0], e.inst, '', L(e, 'deg').replace(/\s*[·(]\s*\d{4}.*$/, '') + '. ' + L(e, 'meta')]));
+  $('#tlItems').innerHTML = items.map(([w, r, o, d]) => `<div class="ti"><div class="when">${esc(title(w))}</div><h3>${esc(r)}${o ? ` <span>· ${esc(o)}</span>` : ''}</h3><p>${esc(d)}</p></div>`).join('');
+  // bookshelf
+  const COL = ['#0F5E63', '#A9471B', '#1F6B67', '#7A3414', '#3F6E4B', '#3B4C4D', '#80521C', '#1F5F78'];
+  $('#shelf').innerHTML = (D.certs || []).map((c, i) => {
+    const h = 170 + ((i * 37) % 70), w = 42 + ((i * 13) % 14);
+    return `<button class="book${i % 5 === 3 ? ' lean' : ''}" type="button" data-b="${i}" style="--c:${COL[i % COL.length]};--h:${h}px;--w:${w}px" aria-label="${esc(L(c, 'name'))}">${esc(L(c, 'name'))}</button>`;
+  }).join('') + '<svg class="shelf-owl" viewBox="0 0 120 130" aria-hidden="true"><use href="#owl"/></svg>';
+  // contact
+  const a = D.about || {}, c = D.contact || {}, wa = String(c.wa || '').replace(/\D/g, '');
+  $('#clinks').innerHTML = [a.email && `<a href="mailto:${esc(a.email)}">${esc(a.email)}</a>`, wa && `<a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`, safeUrl(a.github) && `<a href="${esc(a.github)}" target="_blank" rel="noopener">GitHub</a>`, safeUrl(a.linkedin) && `<a href="${esc(a.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`].filter(Boolean).join('');
+  measure();
+}
+function render() { renderStatic(); renderData(); }
+
+/* ═══ SCROLL ENGINE: read all rects, then write ═══ */
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let scenes = [], ticking = false;
+function measure() {
+  scenes = $$('[data-scene]');
+  const tr = $('#track'), pr = $('#projects');
+  if (tr && pr) { const shift = Math.max(0, tr.scrollWidth - innerWidth); pr.style.setProperty('--shift', (RM ? 0 : shift) + 'px'); }
+  update();
+}
+function update() {
+  ticking = false;
+  const vh = innerHeight, rects = scenes.map(s => s.getBoundingClientRect());
+  const docP = scrollY / Math.max(1, document.documentElement.scrollHeight - vh);
+  scenes.forEach((s, i) => {
+    const r = rects[i], total = r.height - vh;
+    const p = RM ? 1 : total > 40 ? Math.min(1, Math.max(0, -r.top / total)) : Math.min(1, Math.max(0, (vh * .6 - r.top) / r.height));
+    s.style.setProperty('--p', p.toFixed(4));
+    if (s.id === 'case') caseStep(p);
+  });
+  document.documentElement.style.setProperty('--sp', docP.toFixed(4));
+}
+let lastStep = -1;
+function caseStep(p) {
+  const n = window.innerWidth <= 900 ? 4 : Math.min(4, Math.floor(p * 5.2));
+  if (n === lastStep) return; lastStep = n;
+  $$('#steps li').forEach((li, i) => li.classList.toggle('on', i === n || innerWidth <= 900));
+  $$('#dots i').forEach((d, i) => d.classList.toggle('on', i <= n));
+  $$('#flow .node').forEach((d, i) => d.classList.toggle('on', i <= n));
+  $('#flow').style.setProperty('--fp', n / 4);
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+addEventListener('resize', () => { lastStep = -1; measure(); });
+
+/* ═══ UI ═══ */
+$$('[data-lang]').forEach(b => b.addEventListener('click', () => { LANG = b.dataset.lang; try { localStorage.setItem('p2_lang', LANG); } catch (e) {} lastStep = -1; render(); }));
+$('#themeBtn').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0D1C1F' : '#F5EEDF'; try { localStorage.setItem('p2_theme', t); } catch (e) {} });
+$('#menuBtn').addEventListener('click', () => { const o = $('#nav').classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); });
+$$('#sheet a').forEach(a => a.addEventListener('click', () => { $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', false); }));
+$('#ulpSeg').addEventListener('click', e => { const b = e.target.closest('[data-ulp]'); if (b) { ULP = b.dataset.ulp; renderBoard(); } });
+$('#shelf').addEventListener('click', e => {
+  const b = e.target.closest('[data-b]'); if (!b || !DATA) return;
+  const c = DATA.certs[+b.dataset.b], t = T[LANG];
+  $('#bookE').textContent = (c.issuer || '') + (c.date ? ' · ' + t.issued + ' ' + c.date : '');
+  $('#bookT').textContent = c.title || L(c, 'name');
+  $('#bookD').textContent = L(c, 'desc');
+  $('#bookDlg').showModal();
+});
+$('#bookDlg').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+// active nav item
+const navObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('.nav-links a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+['case', 'projects', 'experience', 'contact'].forEach(id => { const el = document.getElementById(id); if (el) navObs.observe(el); });
+// contact form: Formspree, honeypot, 60 s cooldown, mailto fallback
+$('#cform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, t = T[LANG], st = $('#fstat'), say = (m, c) => { st.textContent = m; st.className = 'fstat ' + (c || ''); };
+  if (f._gotcha.value) return;
+  const fd = new FormData(f);
+  if (!fd.get('name').trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fd.get('email')) || fd.get('message').trim().length < 10) return say(t.invalid, 'err');
+  let last = 0; try { last = +localStorage.getItem('p2_msg') || 0; } catch (x) {}
+  if (Date.now() - last < 60000) return say(t.wait, 'err');
+  const ep = DATA && DATA.contact && /^https:\/\/formspree\.io\/f\/\w+$/.test(DATA.contact.formspree || '') ? DATA.contact.formspree : '';
+  if (!ep) { location.href = `mailto:${(DATA && DATA.about && DATA.about.email) || ''}?subject=${encodeURIComponent('Pesan dari ' + fd.get('name'))}&body=${encodeURIComponent(fd.get('message') + '\n\n— ' + fd.get('email'))}`; return; }
+  const btn = f.querySelector('[type=submit]'); btn.disabled = true; say(t.sending);
+  try {
+    const r = await fetch(ep, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+    if (!r.ok) throw 0; f.reset(); say(t.sent, 'ok'); try { localStorage.setItem('p2_msg', Date.now()); } catch (x) {}
+  } catch (x) { say(t.fail, 'err'); } finally { btn.disabled = false; }
+});
+$('#yr').textContent = new Date().getFullYear();
+
+/* ═══ BOOT: prerendered seed first, fresh data.json after ═══ */
+try { DATA = JSON.parse(document.getElementById('seed').textContent); } catch (e) {}
+render();
+fetch('../data.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => { if (d) { DATA = d; renderData(); } }).catch(() => {});
+document.fonts && document.fonts.ready.then(measure);
+</script>
+</body>
+</html>
